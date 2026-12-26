@@ -1,0 +1,4 @@
+group,episodes,turbines,with_data,detected,random_rate,median_lead_h,lift
+anemometer,38,14,30,0.1,0.042666666666666665,0.8677777777777778,2.34375
+pitch_measurement,44,12,27,0.48148148148148145,0.1288888888888889,5.863611111111111,3.735632183908046
+speed_sensor,6,2,2,0.0,0.0,,

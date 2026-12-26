@@ -1,0 +1,760 @@
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.97654654  1.17305681 -0.47969987 ...  3.24465553  3.2374726
+  2.49778648]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.16477144 -0.26402115 -0.09987342 ...  0.90432857  4.32602907
+  3.08169663]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.80228348  1.46843928  3.2869474  ... -0.89718335 -0.41039869
+  1.9761906 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.8632888  -1.07504662  0.48835749 ...  3.84349744  3.60552241
+  2.48989969]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.42252631 -0.31844071  2.59893355 ... -0.36493658 -0.14024471
+ -0.08795485]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.64067617  0.22450898 -1.4872307  ...  3.78143296  4.3485472
+  6.24675319]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.85537881  2.4863957   0.91397455 ...  5.7689871   6.85994907
+  6.99673325]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.31715058  0.79606032 -0.54874946 ... -2.16165814 -1.67862341
+  1.69314923]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.43568123 -3.79463739 -3.60890258 ...  4.56989109  5.51476235
+  7.62684986]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.60040422  0.9654059  -0.82405607 ...  6.51879231  8.04518091
+  8.95759228]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.30695741 -0.65237035 -1.43602608 ... -2.12896334 -0.52342178
+ -0.43669262]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.83028698 -0.44362164  0.54581085 ...  6.77554089  7.6783945
+ 10.03961219]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.19955958  0.08346638  1.29909536 ...  4.26954489  5.12563168
+  5.75967374]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.46226681  2.70442359  2.97516156 ... -1.35519671 -0.30312802
+  0.08618061]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[15.76859921 -5.19010329 -7.07973727 ...  2.09169146  2.97067995
+  3.44543308]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 9.14814202 -8.97076347  2.9705106  ...  2.50626969  4.68181712
+  4.33027681]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.00533524 12.64531683 11.87126843 ... -0.83531521  0.24490591
+  2.49333937]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.11819144 -5.63294941  9.26988211 ...  3.27771048  3.73243462
+  3.81803334]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-5.22363159  3.32094134 12.12623472 ... -0.71201092  1.55201692
+  1.22929362]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[12.33164908 -4.97926252 -7.37613877 ...  4.30419334  4.86339196
+  6.80041862]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.34481426 16.30355893 -6.20570812 ...  6.16940575  6.46251223
+  8.58064337]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ -0.80465762 -19.57766841 -23.283359   ...  -1.61639164  -0.36657828
+   1.73121558]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-7.83859539 -7.62404379 -3.29046099 ...  5.30734682  6.10749937
+  9.15189365]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 8.36323944 -3.72102226 -8.94163492 ...  6.8160204   8.52812012
+  9.12254268]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-19.63735451 -20.86412788 -14.55664293 ...  -2.84076286  -0.91810637
+  -0.48532197]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-7.89081199  3.22346175 -2.45998848 ...  6.60464034  6.93462396
+  8.12834066]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-7.0054092   4.4651417   1.11551016 ...  4.16862673  5.32969658
+  4.31993525]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 9.05095678 13.80728188  6.7706857  ... -0.37754924  0.21916531
+  0.69227872]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 3.35176093  1.45080309 -1.55086012 ...  1.12738821  1.76939716
+  1.61125778]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[3.13240854 0.66458052 0.25644389 ... 2.65101007 8.67980658 7.00810642]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-7.54042751 -4.19496374 -1.30742314 ... -7.91261444 -5.8126054
+ -3.72095748]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[3.58992213 0.58865823 1.93016834 ... 7.44703084 7.05536932 5.85169738]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.28825387 -5.36403541 -2.11203774 ... -7.55887743 -5.67698944
+ -4.92120248]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[2.55559954 2.97847705 0.06526329 ... 7.73994943 7.61955359 9.9565841 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.88850435  3.24983183  2.68550299 ...  6.90242196  8.23551724
+  8.57880993]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 3.8911707   0.04228505 -2.99457498 ... -7.15407945 -8.4105803
+ -3.17514322]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.79703773  0.32521053  0.34669978 ... 11.74500545 11.70207019
+ 13.35099986]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.051873    3.29520491  0.18086259 ... 11.42685703 11.80560999
+ 11.68336607]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.56641811 -3.00170935 -3.02822616 ... -7.01087795 -6.9407163
+ -5.87362123]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.301873    1.20718593  3.37450188 ...  9.99260041 11.41887612
+ 14.32212117]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[0.82241449 0.62097779 2.93789193 ... 5.81157646 6.14123428 5.85071646]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-4.97793851 -1.26583681 -0.76266086 ... -4.30876874 -5.03832574
+ -4.30995999]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.92836448  0.56162628 -1.35603178 ...  0.62995716  1.25522819
+  0.56575305]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.85943724  0.15740284 -0.05288159 ...  5.62163996  7.71082363
+  7.46446863]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.44474015 -0.21976216  2.27053982 ... -2.34063076 -0.89230552
+  0.68282424]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.58401197 -1.21265322 -0.46260657 ...  1.9657432   1.8039192
+  2.20540517]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.2066584  -1.39553436  1.40950752 ... -1.92658346 -1.48321636
+ -0.98058654]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.26515207 -0.6055952  -2.30475497 ...  2.25177351  2.41981801
+  3.98521911]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.85576468 -0.27913815 -1.42628937 ...  2.33548247  3.28427282
+  4.04523721]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 5.0631346   2.88222936  1.05015644 ... -2.78105995 -3.78315313
+ -0.09652516]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.12067976 -0.35418244 -0.76586    ... 12.34571715 12.19792988
+ 12.60126935]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.04562417  2.48228876  1.08051715 ... 12.53392686 12.52924805
+ 11.43235967]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.95175755  1.01502945 -0.01342365 ... -2.19022248 -2.50293527
+ -0.56882296]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.39174308 -0.52137704  0.22110706 ...  5.25984287  5.64346644
+  6.91997117]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.2064276  -2.34576345 -0.78948075 ...  2.3595528   3.04624689
+  4.04277845]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.06656835  2.69022831  3.11299908 ... -1.07545471 -0.53521705
+ -0.08872049]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.76762974 -3.23471468 -2.84916789 ...  1.64312512  2.7012346
+  4.01683497]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.07618703 -0.76109443 -1.07719886 ... -1.95332086 -1.541114
+ -0.20411105]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[0.87373628 0.99941798 1.12350782 ... 6.33788791 7.67365371 6.30511605]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.55766158 -2.84150317 -0.26369492 ...  3.31576391  0.61656558
+ -2.47620251]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.08535308 -1.94916094 -1.95573031 ... -0.251121    1.41617579
+  2.2860318 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.35655119 -1.29317919  0.41651403 ...  3.01455113  4.06715734
+  3.04896044]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.45157419 -2.91880267 -0.55634681 ...  5.50313543  6.34672746
+  7.76388652]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 4.16504601  3.34929799  2.77571551 ... -2.29034689 -0.9068246
+  1.37159408]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.52886872 -0.71495772  0.50871145 ...  4.23877563  5.49109907
+  5.26464109]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-5.84312459 -5.29481762 -4.34680936 ... -1.49898048 -0.88616984
+ -2.49931799]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.11016221 -1.05950901 -2.77465511 ... -3.53090615 -2.19811155
+ -0.82915861]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.35210215 -2.10703781 -0.92080996 ... -1.73508869 -3.54338068
+ -2.31224821]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-6.48836263 -5.22642898 -3.77504448 ...  1.68698034 -0.29032576
+ -2.22764291]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[2.97151687 2.581252   2.29842342 ... 3.88681123 3.27530798 0.26199951]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-4.34793912 -3.09680454 -2.84718    ...  0.16534046  1.08693781
+  1.66295743]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.26351869  0.45156417  0.4503543  ... -1.04713067 -0.44315553
+  1.3387507 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.31182847 -0.72773047 -0.38194853 ...  1.20465076  2.17256208
+  2.58889422]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-7.32449142 -5.9805373  -4.1377706  ...  3.58615236  1.20921399
+ -0.28173959]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.46743322 -0.0297918   0.19488919 ...  0.46321938  2.0283716
+  2.51558806]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.92879451 -2.06370632  0.11062803 ...  1.69345897  2.57393852
+  3.13695802]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.20441424 -3.09161474 -0.78409061 ...  0.64296445  1.65055083
+  1.44393841]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.05650784 -0.16778165  0.40157335 ... -2.05346559 -2.37908077
+ -0.04140275]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.15784079 -1.44817812  0.21049379 ... -0.84185657  0.28574316
+  0.89142815]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.79888861 -3.56977411 -2.47167243 ...  1.08186412  2.10116652
+  0.99123134]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.6050305  -2.13810497 -2.38510012 ... -3.6808808  -2.59613397
+ -1.52164038]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.99475594 -1.75364652 -0.19963835 ... -0.50635598 -1.35605288
+  0.047071  ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-6.98375349 -4.82115089 -3.94594437 ...  2.65751073  2.10155742
+  1.38324581]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.32373707 -0.76150824 -0.07566713 ...  2.2288826   2.28561154
+  1.65317735]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.66432151 -0.87237908 -0.61178033 ...  1.09407838  1.0636771
+  1.25737943]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.0639531  -1.98436855 -1.95593911 ... -1.01452092  0.1948353
+  0.12594295]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.04032471 -0.06349882 -0.08696961 ...  1.71302465  2.21308595
+  3.25341392]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[0.00642578 0.03976092 0.1342969  ... 1.90666871 1.54194185 1.51948364]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.84703446 -2.81447574 -2.71365384 ...  2.40842868  3.3132026
+  3.89331347]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.49282977 -2.34978851 -2.26040554 ...  3.02755841  3.33511253
+  4.22663365]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.29949917e-02  1.22594795e-03  1.21430221e-01 ...  3.77426061e+00
+  4.07275521e+00  4.76740784e+00]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.17031609 -0.4498372  -0.44014944 ...  0.17131389  0.66312722
+  2.41385006]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.27992113 -2.4825808  -2.46813778 ...  1.41527587  2.0530038
+  2.91469571]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.98075014 -3.89069914 -3.70949772 ...  2.2230261   3.17203603
+  3.21763076]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.33786001 -3.1740707  -2.94589902 ...  1.24006098  2.13196391
+  2.88282637]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.44786436 -2.46554236 -2.47968994 ...  3.04527139  3.1998396
+  4.10114698]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-4.04023607 -3.92964366 -3.53217744 ...  0.20155374  0.84464007
+  0.36501494]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[1.86165559 2.08116176 2.16365973 ... 1.96154251 2.51144365 2.83934366]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-8.74799786 -4.99704965 -2.65391398 ...  2.73164276  2.27619819
+  5.10291084]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.29874469  1.18034798  3.06761899 ... -5.27033723 -2.33399294
+ -1.73870605]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-5.62832545 -2.59850601 -0.63824529 ...  2.45848387  4.55067255
+  4.00200371]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-15.42458985 -11.6831319   -5.91296864 ...   7.39749358   6.19620462
+   1.31088113]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.82597973  0.63321339  2.45429915 ... -1.43981609  3.77285714
+  4.97826239]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-8.25858171 -4.74470471 -0.30331735 ...  1.92273793  3.64716218
+  3.5109231 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-6.45596017 -3.97050926  0.84046144 ...  2.70360738  4.39920733
+  5.11788973]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.62749566  0.75066659  3.57324877 ... -5.76301101 -4.02917345
+  0.45815874]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.65521504 -3.22014879  2.11648121 ...  1.22296985  3.06109184
+  3.98429329]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-8.4578577  -6.35150883 -2.60808957 ...  3.3132415   5.56875383
+  4.2624009 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.80195504 -2.97576716 -1.63796286 ... -5.02203425 -2.15244144
+  0.44248119]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-4.48307209 -2.03825242  2.7197839  ... -0.05446261 -2.40767163
+ -1.28574033]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-11.64134171  -7.60293508  -4.51877999 ...   5.4628684    3.36930205
+   0.19666483]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.13575691  0.92217146  2.63911055 ...  4.79000055  4.37374367
+  1.11309411]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-14.67622238 -11.0366962   -8.82967027 ...  -3.02136127  -3.09045391
+  -3.18039264]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-14.38712057 -12.23344362  -7.62657003 ...  -4.66628049  -4.31956654
+  -4.26988713]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-8.67008097 -5.54452114 -4.58259589 ...  0.87320389  0.96210941
+  1.03223282]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-16.50671859 -13.46389084  -5.41883014 ...   0.42484225   0.61020444
+   0.47152686]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-5.38753025  0.76922331  3.17433994 ...  1.7019449   1.96930175
+  2.16170462]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-15.89193766 -11.33966444  -5.23358691 ...   1.17193102   1.06197353
+   1.06648801]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-13.75285365 -11.19366197  -2.35056364 ...  -1.82737093  -2.08080358
+  -2.29834378]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-14.36388162 -10.63986446  -1.99956291 ...   1.10642238   0.98760549
+   0.83550221]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.97813128 -4.05236245  1.72898822 ...  3.51508827  3.85535894
+  4.01366073]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-15.59710133 -14.19343731  -8.82717079 ...  -3.60070966  -3.72013193
+  -3.71805298]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-5.11481417 -3.57069225  0.56820362 ... -0.28073689 -0.11880908
+  0.07155859]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-5.4984292  -2.56258656  2.5202536  ...  2.11746141  1.97370683
+  2.05460295]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-18.78194239 -13.07148832  -5.59821392 ...  -2.29556855  -2.14542348
+  -2.55953269]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-7.45150319 -2.97504402  1.66928134 ...  0.26998122  0.10211384
+  0.33645119]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.42752566 -1.46204158 -1.33577041 ... -1.20729643 -1.2655218
+ -1.0126301 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.42650601 -0.39253036 -0.28700216 ... -0.39215761 -0.02097086
+ -0.00514488]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.25463769 -0.22648313 -0.21033561 ...  0.47029803  0.42418998
+  0.7787288 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.3797974  -1.39723786 -1.3674756  ... -2.66152935 -2.19742676
+ -1.80260052]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.12264356 -0.10724217  0.00627195 ...  0.12432333  0.015876
+  0.40691897]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.3765008  -0.2507559   0.33132289 ...  0.54562851  0.78767666
+  0.93812762]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.31520762 -0.47422186 -0.42960071 ... -0.45930679 -0.32993007
+ -0.17285691]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[0.1649308  0.27437942 0.27416886 ... 0.33929968 0.22843238 0.45963089]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.01793532 -0.04373813  0.14291522 ... -0.0914876   0.020474
+  0.30588795]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.03296061  0.34483523  0.47924261 ... -0.45897258 -0.52088029
+ -0.30710663]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.06782703 -0.98446552 -0.98459811 ... -0.52856452 -0.92971945
+ -0.59682845]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.88872501 -1.92265403 -1.82150338 ... -0.71790827 -1.07323779
+ -0.9667603 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[0.69258316 0.66990819 0.67256104 ... 0.97070142 1.29508895 1.06438854]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.15197353 -0.00152805  0.24016768 ... -0.31450088  0.02210348
+  0.38775468]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-10.10325221  -6.64758663  -4.124584   ...  -6.89993041  -6.1399614
+  -2.62788404]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.33475091  1.66126612  9.70719713 ...  7.89849613  3.48158838
+ 13.78694888]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.52842098  1.71232627  3.39751208 ... 11.23634681  7.6354944
+  3.18502464]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.77642896  4.71120123  5.32362687 ... -3.81149735 -5.25981239
+  3.5269122 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.72012977  0.26184145  6.43818058 ... -8.62023309 -8.79323848
+ -7.52078296]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 4.47533517  4.59957178  4.20714639 ...  1.02951281 11.63750094
+ -4.86867573]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 5.1322971  -2.76616334 -9.14188258 ...  2.96919099  4.62813095
+ -3.23622521]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.18423204  3.23043045  6.62606316 ... 11.21607168 10.79247928
+  6.76544216]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[1.78431719 3.5358445  9.32902815 ... 8.03315214 2.76146709 2.2402001 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[2.49957415 3.9751138  5.84093511 ... 9.86238775 0.41802942 9.66821528]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.04442004  4.88887752  4.68911339 ... -0.15468962 -1.53745857
+ -1.98088689]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 6.47318297  7.23942081  8.06664299 ...  7.46457355 -1.17753853
+ -2.24895363]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[  4.52741151  -2.14529203 -10.66834553 ...  -4.43425138   7.89702695
+   8.57126743]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.27462069  1.34813712  3.26062079 ...  3.33725953 -5.72929619
+  3.16133755]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-6.90763612 -2.97054004  0.21020268 ... -6.07488519 -4.11409955
+  0.24272513]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.16517327  1.42795847  7.74426337 ...  4.88983028  2.67062076
+ 11.77268441]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-2.77981779 -1.20685065  1.32340539 ... 10.06473183  5.11759737
+  2.00972389]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.7362372   3.16074207  5.16535838 ... -5.50140297 -8.21426145
+  3.87702884]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.2339025  -2.17391985  4.67445493 ... -6.28850502 -4.43449524
+ -0.76075777]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.57381804  3.40380692  3.37105249 ...  2.63842895 10.81080126
+ -4.76101474]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 4.12676988  5.09301196  8.1612324  ...  4.82200449  5.191091
+ -1.83812917]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.95310394  2.66843439  7.90939491 ...  9.38505748 10.73373289
+  4.15326301]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[3.73274791 4.64499872 9.72126178 ... 7.61863221 3.59469146 0.29796606]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 5.32598856  6.93159587  8.4254449  ...  9.37039695 -0.30624128
+  9.72703589]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.12885367  4.00309194  3.61610386 ... -1.6939262  -2.95517071
+ -2.43354122]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[1.17511462 2.96274841 5.75678441 ... 9.78775433 0.13777886 1.65372369]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.2053303   3.66952751  3.54524752 ... -2.26426749  7.11331824
+  6.81542209]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.98449071  4.45282029  5.96106665 ...  5.46497366 -4.05275968
+  3.4618093 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.10517795  1.70367569  3.16475898 ... -6.00695796 -4.96246094
+ -1.55530771]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.27500257  1.0850575   7.02550156 ...  5.84236624  2.31261637
+ 11.36308688]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.8561858   2.68432442  3.89000792 ... 12.02355124  6.69149664
+  3.08372018]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 6.27920252  7.15701384  8.45593666 ... -4.35405608 -6.59903619
+  3.94074328]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.55860639 -0.48856317  7.58860792 ... -6.37051539 -4.86583434
+ -2.20852231]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ -5.73098665 -11.29641104 -13.89415213 ...   0.59660145  12.49630313
+  -4.97009987]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-12.2169402  -12.76486311 -11.21141672 ...   2.0373579    3.18105217
+  -2.06806714]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.30247128  4.76844151  7.83206746 ... 11.85918776 12.97643283
+  8.24227569]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[3.29762808 4.57873665 9.32416732 ... 9.24446552 3.3493594  0.99975692]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 5.42809446  6.95605447  9.10955995 ... 10.1166851   0.06815395
+  8.9097498 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.38726117  8.01299063  7.32825538 ... -0.63740247 -3.81298232
+ -1.56227859]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 4.56695094  5.85950517  7.5612397  ...  6.82408612 -2.42153825
+ -0.95809001]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.80282905  4.17805432  3.43291722 ... -4.18903732  6.72688057
+  6.02771491]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-5.12345237 -2.02911209  1.08346975 ...  4.71790901 -4.96432915
+  3.89780372]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-67.22376583  -3.71449398   4.96153644 ...   4.12320938   7.0615928
+  -3.10351861]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-46.34632656  10.87762548 -31.94991882 ... -26.55039619 -31.09891873
+ -34.60436805]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 33.88407545 -22.1910184  -23.59092196 ...   9.32840054   9.79644591
+  20.67140335]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 19.14971792  44.63752365 -20.16408107 ...   1.06975327   8.61278022
+   3.61952296]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 62.3093144   14.29922137 -19.40020465 ...  16.29727703   9.79561214
+  -1.76267149]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-66.48154538  -3.07208513   4.21450182 ... -24.74630466 -26.55936782
+ -28.93230529]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ -3.67556929 -50.10794565  33.50427247 ...   4.07503092  -2.36381612
+   0.31312826]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-160.75137185 -106.38592432  -81.94370361 ...   14.92133123    8.9318797
+    1.54149273]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 22.36465218  22.50512357  -2.25670188 ... -32.3241554  -33.62242518
+ -38.16413641]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-48.08575184   0.23345711  18.22989555 ... -13.19327052 -15.48096526
+ -15.43239304]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-112.5099241  -101.76518368 -115.97239194 ...   21.11073963   15.98585326
+    9.61738455]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ -3.01971339 -48.18156152 -10.6619381  ... -36.10519689 -36.93549171
+ -37.19961067]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[45.05905233 -4.85077575 26.98988306 ... -0.20339856  1.40998314
+  1.9363004 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-30.9693893  -36.12935542 -12.21905982 ...  20.12772877  18.08182384
+  16.86232999]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-169.25661228   38.36811385   57.47319548 ...   -2.74812572   -0.27677049
+  -16.14750529]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-97.3264395   79.17049546 -63.71340183 ... -45.63927872 -65.16890592
+ -64.70188964]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 55.41990609 -90.55347696 -84.82269734 ...  17.92189794  16.38905995
+  23.09675243]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 62.48428589 111.29653276 -86.81657286 ... -29.25346418 -17.64542272
+ -43.73228238]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[120.74516139 -17.87576404 -98.49243579 ...  40.54531952  13.97392126
+ -21.91737447]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-145.47338668   32.63603935   44.85729636 ...  -67.50189024  -73.61168729
+  -77.23824303]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[   2.67555006 -144.72310501   78.63609506 ...  -39.73236783  -55.2381102
+  -49.68225126]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-346.46692516 -190.19577105 -120.04532551 ...   54.75131227   44.7753973
+   -1.66579453]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 87.82104538  85.34250039  27.2212107  ... -82.61859775 -93.82675219
+ -95.261354  ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-109.11531436   41.85661208   68.32704908 ...  -69.02913373  -88.35462917
+ -107.65164325]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-188.92746462 -178.85300876 -262.25374071 ...   68.78772834   55.74051999
+   20.15446647]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[  49.20764296  -92.19958728   27.15822788 ...  -99.16761973 -100.85234263
+ -109.00709753]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 90.79164752 -58.3087146   45.62339332 ... -36.30004052 -48.7692848
+ -46.07702545]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-109.03364548 -118.32094578  -39.88042261 ...   70.61871965   57.65153537
+   27.45569827]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.0079422   1.74469915  0.41364058 ... -0.35541027 -1.12320923
+ -0.80168151]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[0.92460368 1.50363728 2.76551078 ... 0.60341367 0.12101968 0.80543176]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.93727176  1.57223309  1.84779428 ... -0.10506731 -0.05807159
+ -0.69804541]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.6594027   0.69740203  0.94751565 ... -0.53600622 -0.77024965
+  0.30716646]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.23464475  1.99886051  2.87228204 ...  0.06364129 -0.0722201
+ -0.10459432]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.31936125  0.55054317 -0.19413014 ...  0.2061294   0.31935556
+  0.15289545]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.09866073  1.04612389  1.05982656 ... -0.11238603 -0.27866414
+ -0.82687592]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[2.01014098 2.03647564 4.20210639 ... 1.0155057  0.85414898 0.34893974]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.75177611  0.16826575  0.42810077 ... -0.15667076 -0.25259427
+ -0.45950683]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.75111127  1.95734919  1.3575522  ...  0.56169317 -0.31779522
+  0.30652932]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 4.03687062  4.34417813  5.0059545  ...  0.07200748 -0.17495452
+  0.11172495]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.49947433  1.44964124  1.7084119  ...  0.03390128 -0.10304629
+ -0.57403257]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.54165094  2.39877082  2.23069151 ... -0.02750466 -0.16672029
+  0.60022355]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.08887837  2.28550579  2.57100245 ... -0.29907964 -0.27772897
+ -0.32875636]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[  0.96768448  -9.49053612  11.26522881 ...  -1.95709861 -14.37388315
+  11.65320553]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-4.53954641 -4.08516265 -0.08568338 ...  0.25734073 -3.4746862
+ 12.99213684]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[25.25876969 -0.20498708 10.72018299 ... 10.28939781 -3.45650714
+ -9.21054488]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.5325862  -6.01249766  0.55467995 ...  2.14254757  6.04839065
+ 14.28581888]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.90993312 -5.48153753 14.19539336 ...  6.95565552  4.92290949
+ 10.36654152]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-7.61655355 15.662037    7.58910056 ...  3.86347612  8.11899123
+ -4.2655578 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.90760025 -8.25956368 -2.41111211 ... -4.60781567 -1.97195118
+ -0.57286796]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[10.32499811 -3.30980325 13.0790979  ... 12.93956878 10.53850214
+ -0.48689298]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[  7.50022606   3.83754388   8.01095947 ...   0.88757497   3.91327576
+ -11.72301978]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-14.86242053  -5.30154478  -7.46610444 ...   4.30290103  -8.82488153
+  -8.44728981]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-4.24141491 -1.40873215  2.07688711 ...  9.51044059 -6.61529626
+  6.94218777]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[  2.1914473   -4.17303786   3.95260135 ...   0.15648541  -7.72535545
+ -14.08134214]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 8.54208937 -4.21901948 -6.46075256 ... -1.83746191  3.67799916
+ 24.60609645]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-7.74332976 -0.98955637 -0.81573102 ...  2.26232772 -1.66887848
+ -4.83126069]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.66221584 -3.54034515  0.66646793 ... -1.44649848 -4.93092198
+  0.64668973]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.61801841  0.47514618  0.23507523 ...  2.28180738  0.50351845
+  3.70889242]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.66967171  2.42786897 -2.25386503 ...  1.0387259   3.78217365
+ -4.3761297 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.18157028 -2.37884997 -1.3632316  ... -0.14855709  0.11236481
+  5.63258251]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 0.48705173 -1.06894837 -0.99673426 ...  0.10141423  0.19479707
+  1.90593296]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-5.31705664 -1.4581334  -0.55206532 ...  2.85659453  8.62952885
+ -2.68762706]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 4.13711573 -1.74375948  4.60447767 ... -0.73920198  1.62114693
+ -1.91016644]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 1.62331293 -1.88078866  0.39136947 ...  1.33389477  4.11502853
+  3.19373433]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.71965193  0.74263988 10.68465085 ...  3.47170217  1.13628281
+ -1.35510294]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 2.55355184 -1.02512486 -0.8524412  ...  2.60006268 -2.30091598
+  1.1342466 ]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-1.72800835e+00 -1.40318950e+00  2.53020802e-03 ... -1.58797703e+00
+  2.23801601e-01  4.07977125e+00]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-3.22678874 -2.95748411 -4.96992225 ...  2.40682552  0.74275567
+ -3.45924682]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[-0.22841402  3.40440664  2.06642065 ...  0.47813151 -0.5405382
+  2.25925605]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+scada_pipeline.py:489: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas. Value '[ 4.04976187 -0.62530695  3.56264744 ... -2.64434269 -3.20119358
+ -1.68462526]' has dtype incompatible with float32, please explicitly cast to a compatible dtype first.
+  res[mask] = f[target].values[mask] - model.predict(X[t][mask])
+1/6 Loading
+  turbine 01: 131,328 intervals, 26,110 status records
+  turbine 02: 131,328 intervals, 32,551 status records
+  turbine 04: 131,328 intervals, 28,199 status records
+  turbine 05: 131,328 intervals, 33,569 status records
+  turbine 06: 131,328 intervals, 30,715 status records
+  turbine 07: 131,328 intervals, 34,027 status records
+  turbine 08: 131,328 intervals, 26,456 status records
+  turbine 09: 131,328 intervals, 32,060 status records
+  turbine 10: 131,328 intervals, 33,543 status records
+  turbine 11: 131,328 intervals, 25,044 status records
+  turbine 12: 131,328 intervals, 21,312 status records
+  turbine 13: 131,328 intervals, 25,575 status records
+  turbine 14: 131,328 intervals, 27,213 status records
+  turbine 15: 131,328 intervals, 23,088 status records
+2/6 Attributing every interval to a cause
+3/6 Normal-behaviour models
+4/6 Fleet drift and SHM indicators
+5/6 Correlations, sequences, precursors, reliability
+6/6 Figures and report
+Done. See results_all/report.md

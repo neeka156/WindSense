@@ -1,0 +1,50 @@
+{
+ "Anemometer defect": [
+  {
+   "warning": "4-20mA anemometer 2",
+   "share": 1.0
+  },
+  {
+   "warning": "4-20 mA vane 2",
+   "share": 0.93
+  }
+ ],
+ "Charging circuit pitch": [
+  {
+   "warning": "Battery charge cycle axis 1 error",
+   "share": 0.84
+  },
+  {
+   "warning": "Battery charge cycle axis 2 error",
+   "share": 0.84
+  }
+ ],
+ "Feedback brake 1": [
+  {
+   "warning": "Brake accumulator defect",
+   "share": 1.0
+  }
+ ],
+ "Frequency converter not ready": [
+  {
+   "warning": "Brake accumulator defect",
+   "share": 0.99
+  }
+ ],
+ "Repeating error BP52": [
+  {
+   "warning": "Pitch measuring system 1><2",
+   "share": 0.71
+  }
+ ],
+ "Vane defect": [
+  {
+   "warning": "4-20 mA vane 2",
+   "share": 1.0
+  },
+  {
+   "warning": "4-20mA anemometer 2",
+   "share": 1.0
+  }
+ ]
+}

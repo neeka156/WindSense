@@ -1,0 +1,30 @@
+fault,warning,n,share_of_faults
+Anemometer defect,4-20mA anemometer 2,15,1.0
+Anemometer defect,4-20 mA vane 2,14,0.9333333333333333
+Charging circuit pitch,Battery charge cycle axis 1 error,16,0.8421052631578947
+Charging circuit pitch,Battery charge cycle axis 2 error,16,0.8421052631578947
+Charging circuit pitch,Battery charge cycle axis 3 error,16,0.8421052631578947
+Feedback brake 1,Brake accumulator defect,7,1.0
+Frequency converter not ready,Brake accumulator defect,282,0.9929577464788732
+Frequency converter not ready,Comm. failure FPM,23,0.08098591549295775
+Frequency converter not ready,Pitch measuring system 1><2,16,0.056338028169014086
+Frequency converter not ready,Battery charge cycle axis 1 error,14,0.04929577464788732
+Frequency converter not ready,Battery charge cycle axis 2 error,14,0.04929577464788732
+Frequency converter not ready,Battery charge cycle axis 3 error,14,0.04929577464788732
+Frequency converter not ready,Timeout brake closed,12,0.04225352112676056
+Frequency converter not ready,UPS warning,8,0.028169014084507043
+Frequency converter not ready,Battery monitoring axis 1,7,0.02464788732394366
+Frequency converter not ready,Battery monitoring axis 2,7,0.02464788732394366
+Frequency converter not ready,Battery monitoring axis 3,7,0.02464788732394366
+Frequency converter not ready,Timeout B sensor active,6,0.02112676056338028
+Frequency converter not ready,Check time synchronization,4,0.014084507042253521
+Frequency converter not ready,Breakdown obstacle light,3,0.01056338028169014
+Missing gear oil (high rpm),Brake accumulator defect,11,0.11956521739130435
+Missing gear oil (high rpm),Error brake resistor CHP,8,0.08695652173913043
+Missing gear oil (high rpm),Particle Gear Alarm 10min,4,0.043478260869565216
+Missing gear oil (high rpm),Timeout brake closed,3,0.03260869565217391
+Repeating error BP52,Pitch measuring system 1><2,12,0.7058823529411765
+Repeating error BP52,Brake accumulator defect,3,0.17647058823529413
+Tower oscillation X level 2,High yaw motor current,3,0.2
+Vane defect,4-20 mA vane 2,10,1.0
+Vane defect,4-20mA anemometer 2,10,1.0

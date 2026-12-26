@@ -1,0 +1,38 @@
+1/4 Loading and labelling operating states
+  turbine 01: 131,328 intervals, 26,110 status records
+  turbine 02: 131,328 intervals, 32,551 status records
+  turbine 04: 131,328 intervals, 28,199 status records
+  turbine 05: 131,328 intervals, 33,569 status records
+  turbine 06: 131,328 intervals, 30,715 status records
+  turbine 07: 131,328 intervals, 34,027 status records
+  turbine 08: 131,328 intervals, 26,456 status records
+  turbine 09: 131,328 intervals, 32,060 status records
+  turbine 10: 131,328 intervals, 33,543 status records
+  turbine 11: 131,328 intervals, 25,044 status records
+  turbine 12: 131,328 intervals, 21,312 status records
+  turbine 13: 131,328 intervals, 25,575 status records
+  turbine 14: 131,328 intervals, 27,213 status records
+  turbine 15: 131,328 intervals, 23,088 status records
+2/4 Running the Kalman filter
+3/4 Alarms
+4/4 Synthetic fault injection
+  clean alarm days: plain 1624; filter by limit {5: 5976, 6: 4442, 7: 3429, 8: 2923, 9: 2510, 10: 1742, 11: 1304, 12: 1032, 13: 861, 14: 763, 15: 698, 16: 627, 17: 503, 18: 408, 19: 290, 20: 200, 21: 157, 22: 129, 23: 86, 24: 75, 25: 69, 26: 62, 27: 60, 28: 59, 29: 57, 30: 54, 31: 54, 32: 42, 33: 40, 34: 36, 35: 35, 36: 34, 37: 33, 38: 29, 39: 24, 40: 24, 41: 23, 42: 16, 43: 16, 44: 16, 45: 15, 46: 14, 47: 14, 48: 13, 49: 12, 50: 10, 51: 9, 52: 8, 53: 8, 54: 7, 55: 7, 56: 7, 57: 7, 58: 7, 59: 7, 60: 6}; matched limit 11
+Done. See results_all_twin/twin_report.md
+      941.00 real      5037.45 user        67.85 sys
+           757628928  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             4323881  page reclaims
+               22751  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               80729  voluntary context switches
+             4791362  involuntary context switches
+       1341477365303  instructions retired
+        329713217727  cycles elapsed
+           854019648  peak memory footprint

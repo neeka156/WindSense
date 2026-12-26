@@ -1,0 +1,21 @@
+1/5 Loading
+  turbine 01: 131,328 intervals, 26,110 status records
+  turbine 02: 131,328 intervals, 32,551 status records
+  turbine 04: 131,328 intervals, 28,199 status records
+  turbine 05: 131,328 intervals, 33,569 status records
+  turbine 06: 131,328 intervals, 30,715 status records
+  turbine 07: 131,328 intervals, 34,027 status records
+  turbine 08: 131,328 intervals, 26,456 status records
+  turbine 09: 131,328 intervals, 32,060 status records
+  turbine 10: 131,328 intervals, 33,543 status records
+  turbine 11: 131,328 intervals, 25,044 status records
+  turbine 12: 131,328 intervals, 21,312 status records
+  turbine 13: 131,328 intervals, 25,575 status records
+  turbine 14: 131,328 intervals, 27,213 status records
+  turbine 15: 131,328 intervals, 23,088 status records
+2/5 Labelling operating states
+3/5 Fitting residuals, CUSUM and fault injection (parallel)
+4/5 Real logged events
+5/5 Summaries
+Done. See results_arr/arr_report.md
+python3 -I arr_scada.py --data DATA_ALL --out results_arr  51.52s user 6.70s system 346% cpu 16.799 total

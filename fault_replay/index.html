@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WindSense</title>
+<style>
+/* WindSense asset monitoring console. Dark control room layout:
+   top bar and fleet KPIs, then fleet list | wireframe digital twin | alarm and health,
+   then replay timeline, fault log and losses by component.
+   Everything is local (system fonts, data in faults.js), so the page works offline from disk. */
+:root {
+  --bg: #101316;
+  --bg-2: #14181c;
+  --panel: #181c20;
+  --panel-2: #1e2328;
+  --panel-3: #262c32;
+  --line: #2a3036;
+  --line-2: #3b434b;
+  --ink: #e4e7ea;
+  --muted: #9ba4ad;
+  --faint: #6d767f;
+  --wire: #8fb8d6;
+  --wire-dim: rgba(143, 184, 214, .38);
+  --wire-fill: rgba(143, 184, 214, .05);
+  --accent: #5d9bd1;
+  /* status colours: checked with the dataviz palette validator on the panel colour (CVD, contrast, lightness pass) */
+  --fault: #f25f42;
+  --prot: #9a7cf5;
+  --ok: #10a596;
+  --fault-fill: rgba(242, 95, 66, .16);
+  --prot-fill: rgba(154, 124, 245, .18);
+  --ok-fill: rgba(16, 165, 150, .14);
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* numbers: same family, tabular figures */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink); font: 13px/1.5 var(--sans); -webkit-font-smoothing: antialiased; min-height: 100vh;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "cv11" 1;
+}
+.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { margin: 0; }
+h2 { font-size: 13px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+a { color: inherit; }
+
+/* top bar */
+.topbar { background: #0c0f12; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.topbar-in { max-width: 1600px; margin: 0 auto; padding: 10px max(20px, env(safe-area-inset-left, 0px)) 10px max(20px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 32px; height: 32px; border-radius: 4px; display: grid; place-items: center; color: var(--ink); background: var(--panel-3); }
+.brand h1 { font-size: 17px; font-weight: 700; line-height: 1.1; }
+.brand .prod { font-size: 11.5px; color: var(--muted); }
+.site { border-left: 1px solid var(--line); padding-left: 22px; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.site b { display: block; color: var(--ink); font-size: 13px; font-weight: 600; }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; max-width: 100%; }
+@media (max-width: 700px) { nav.tabs { margin-left: 0; } .sysclock { border-left: 0; padding-left: 0; } }
+nav.tabs a { text-decoration: none; font-size: 13px; color: var(--muted); padding: 7px 11px; border-radius: 3px; }
+nav.tabs a:hover { color: var(--ink); background: var(--panel-2); }
+nav.tabs a.on { color: var(--ink); background: var(--panel-2); box-shadow: inset 0 -2px 0 var(--accent); }
+.sysclock { display: flex; align-items: center; gap: 12px; border-left: 1px solid var(--line); padding-left: 22px; }
+.mode { font-size: 12px; color: var(--muted); }
+.sysclock .date { font: 600 17px/1.15 var(--sans); }
+.sysclock .sub { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.live { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.live.on { background: var(--ok); }
+@media (prefers-reduced-motion: no-preference) { .live.on { animation: blink 1.2s ease-in-out infinite; } }
+@keyframes blink { 50% { opacity: .3; } }
+
+/* page */
+.wrap { max-width: 1600px; margin: 0 auto; padding: 16px max(20px, env(safe-area-inset-left, 0px)) 40px max(20px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+section, .svc-head, .console { scroll-margin-top: 120px; }
+.panel { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; min-width: 0; }
+.phead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-bottom: 12px; }
+.phead .sub { font-size: 11.5px; color: var(--faint); }
+
+/* status icons: shape plus colour */
+.ico { width: 9px; height: 9px; display: inline-block; flex: none; background: var(--ok); border-radius: 50%; }
+.ico.fault { background: var(--fault); border-radius: 0; clip-path: polygon(50% 4%, 100% 96%, 0 96%); width: 11px; height: 11px; }
+.ico.prot { background: var(--prot); border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: 11px; height: 11px; }
+.ico.recent { background: none; border: 1.5px dashed var(--fault); border-radius: 2px; }
+.key { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--muted); }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+/* KPI strip */
+.kpis { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+.kpis .kpi.panel { border: 0; border-right: 1px solid var(--line); border-radius: 0; background: none; }
+.kpis .kpi.panel:last-child { border-right: 0; }
+.kpis .kpi.panel:nth-child(3) { border-right-color: var(--line-2); }
+@media (max-width: 1200px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi { padding: 10px 14px; }
+.kpi .l { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.kpi .v { display: block; font: 600 22px/1.2 var(--sans); letter-spacing: -0.01em; margin-top: 3px; }
+.kpi .v small { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+
+/* console grid */
+.console { display: grid; grid-template-columns: 250px minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+@media (max-width: 1280px) { .console { grid-template-columns: minmax(0, 1fr) 330px; } .fleet { grid-column: 1 / -1; } .fleet .units { grid-template-columns: repeat(7, minmax(0, 1fr)); } .unit { grid-template-columns: 11px minmax(0, 1fr); } .unit .ust, .unit .ukwh, .unit .ubar { display: none; } }
+@media (max-width: 900px) { .console { grid-template-columns: minmax(0, 1fr); } .fleet .units { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.console > *, .rcol > * { min-width: 0; }
+.rcol { display: grid; gap: 14px; }
+
+/* fleet */
+.units { display: grid; gap: 4px; }
+.unit { display: grid; grid-template-columns: 11px 34px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 8px; row-gap: 5px; align-items: center; text-align: left;
+  font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid transparent; border-left: 3px solid var(--line-2); border-radius: 3px; padding: 7px 10px 7px 9px; cursor: pointer; }
+.unit:hover { border-color: var(--line-2); }
+.unit .uname { font: 600 13px var(--sans); }
+.unit .ust { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unit .ukwh { font: 11px var(--mono); color: var(--faint); text-align: right; }
+.unit .ubar { grid-column: 2 / -1; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.unit .ubar i { display: block; height: 100%; background: var(--faint); border-radius: 2px; }
+.unit.fault { background: var(--fault-fill); border-left-color: var(--fault); } .unit.fault:hover { border-left-color: var(--fault); }
+.unit.prot { background: var(--prot-fill); border-left-color: var(--prot); } .unit.prot:hover { border-left-color: var(--prot); }
+.unit.fault .ust, .unit.prot .ust { color: var(--ink); font-weight: 600; }
+.unit[aria-pressed="true"] { border-color: var(--accent); background: var(--panel-3); }
+
+/* digital twin viewport */
+.twinpanel { padding: 0; overflow: hidden; }
+.viewport { position: relative; background: #121619; }
+#twin { width: 100%; height: auto; display: block; }
+.ov { position: absolute; pointer-events: none; }
+.ov.tl { top: 10px; left: 10px; padding: 6px 10px 7px; border-radius: 3px; background: rgba(18, 22, 25, .9); }
+.ov.tr { top: 14px; right: 16px; text-align: right; }
+.ov .t1 { font-size: 11.5px; color: var(--muted); }
+.ov .t2 { font: 650 18px/1.25 var(--sans); }
+.ov .t3 { font-size: 11.5px; color: var(--muted); }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 8px; border-radius: 3px; font: 600 12.5px var(--sans);
+  background: var(--ok-fill); border: 1px solid var(--ok); color: var(--ink); }
+.pill.fault { background: var(--fault-fill); border-color: var(--fault); }
+.pill.prot { background: var(--prot-fill); border-color: var(--prot); }
+.ov .rot { margin-top: 6px; font: 11px var(--mono); color: var(--muted); }
+.twinfoot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--bg-2); }
+.twinfoot .hint { font-size: 11.5px; color: var(--faint); }
+
+/* twin SVG */
+.floor line { stroke: var(--wire); stroke-opacity: .09; stroke-width: 1; }
+.floor .found { fill: none; stroke: var(--wire); stroke-opacity: .35; }
+.shell { fill: var(--wire-fill); stroke: var(--wire); stroke-opacity: .55; stroke-width: 1.1; }
+.shell .rib, .shell .lng { fill: none; stroke-opacity: .28; stroke-width: .8; }
+.part { fill: rgba(143,184,214,.06); stroke: var(--wire); stroke-width: 1.2; stroke-linejoin: round; cursor: pointer; transition: fill .25s, stroke .25s; }
+.part .ln { fill: none; stroke-opacity: .6; stroke-width: .8; }
+.part:hover { fill: rgba(143,184,214,.18); }
+.part.recent { stroke: var(--fault); stroke-dasharray: 4 3; }
+.part.active { fill: rgba(242,95,66,.32); stroke: var(--fault); stroke-width: 1.8; filter: url(#glowRed); }
+.part.prot { fill: rgba(154,124,245,.32); stroke: var(--prot); stroke-width: 1.8; filter: url(#glowViolet); }
+@media (prefers-reduced-motion: no-preference) { .part.active, .part.prot { animation: pulse 1.4s ease-in-out infinite; } }
+@keyframes pulse { 50% { stroke-opacity: .35; fill-opacity: .4; } }
+.blade { fill: rgba(143,184,214,.05); stroke: var(--wire); stroke-width: 1.1; }
+.blade-ln { fill: none; stroke: var(--wire); stroke-opacity: .45; stroke-width: .7; }
+#rotor * { vector-effect: non-scaling-stroke; }
+.callout { cursor: pointer; }
+.callout .cbox { fill: rgba(24, 28, 32, .92); stroke: var(--line-2); stroke-width: 1; }
+.callout .tick { fill: var(--line-2); }
+.callout .lead { fill: none; stroke: var(--wire); stroke-opacity: .5; stroke-width: .9; }
+.callout .anchor { fill: var(--wire); }
+.callout .ring { fill: none; stroke: var(--wire); stroke-opacity: .5; }
+.callout .cname { font: 600 11.5px var(--sans); fill: var(--ink); }
+.callout .cstate { font: 400 11px var(--sans); fill: var(--muted); }
+.callout .ccount { font: 10px var(--mono); fill: var(--faint); }
+.callout:hover .cbox { stroke-opacity: .9; }
+.callout.active .cbox { stroke: var(--fault); stroke-opacity: 1; fill: rgba(60, 18, 12, .85); }
+.callout.active .lead, .callout.active .ring { stroke: var(--fault); stroke-opacity: .95; }
+.callout.active .anchor, .callout.active .tick { fill: var(--fault); }
+.callout.active .cstate { fill: var(--fault); font-weight: 700; }
+.callout.prot .cbox { stroke: var(--prot); stroke-opacity: 1; fill: rgba(36, 26, 70, .85); }
+.callout.prot .lead, .callout.prot .ring { stroke: var(--prot); stroke-opacity: .95; }
+.callout.prot .anchor, .callout.prot .tick { fill: var(--prot); }
+.callout.prot .cstate { fill: var(--prot); font-weight: 700; }
+.callout.recent .cbox { stroke: var(--fault); stroke-dasharray: 4 3; stroke-opacity: .8; }
+.callout.recent .cstate { fill: var(--fault); }
+.dust circle { fill: var(--wire); }
+
+/* alarm card */
+.alarm .msg { font-weight: 650; font-size: 16px; line-height: 1.3; margin: 2px 0 2px; }
+.alarm .part-name { font-size: 12px; color: var(--muted); }
+.alarm .lead-in { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.fact { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 7px 10px; min-width: 0; }
+.fact .l { display: block; font-size: 11.5px; color: var(--muted); }
+.fact .v { display: block; font: 600 16px/1.3 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fact.big { border-color: var(--line-2); }
+.fact.wide { grid-column: 1 / -1; }
+.fact.big .v { font-size: 19px; }
+.warnlink { margin-top: 10px; font-size: 12px; color: var(--muted); background: var(--panel-2); border-left: 2px solid var(--accent); border-radius: 3px; padding: 8px 10px; }
+.warnlink b { color: var(--ink); font-weight: 600; }
+.empty { color: var(--muted); font-size: 12.5px; margin: 0; }
+
+/* health rings */
+.rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.ringbox svg { width: 74px; height: 74px; display: block; margin: 0 auto; }
+.ringbox .rv { font: 600 14px var(--sans); fill: var(--ink); }
+.ringbox .rl { font-size: 10.5px; color: var(--muted); line-height: 1.3; margin-top: 4px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.stats div { font-size: 11.5px; color: var(--muted); }
+.stats b { display: block; font: 600 15px var(--sans); color: var(--ink); }
+
+/* replay panel */
+.replay { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 20px; align-items: center; }
+@media (max-width: 900px) { .replay { grid-template-columns: minmax(0, 1fr); } }
+.transport { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tbtns { display: inline-flex; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; }
+select, button { font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 7px 12px; }
+select { padding-right: 28px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+button { cursor: pointer; }
+button:hover, select:hover { border-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-visible, .unit:focus-visible, .log-row:focus-visible, nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tbtns button { border: 0; border-radius: 0; padding: 8px 13px; display: inline-flex; align-items: center; gap: 7px; background: var(--panel-2); }
+.tbtns button + button { border-left: 1px solid var(--line-2); }
+.tbtns button:hover { background: var(--panel-3); }
+#play { background: #3a6f9f; color: #fff; font-weight: 700; min-width: 96px; justify-content: center; }
+#play:hover { filter: brightness(1.1); }
+.tbtns svg { width: 11px; height: 11px; fill: currentColor; }
+.field { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+.timeline { position: relative; min-width: 0; }
+.tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-bottom: 4px; }
+.tl-head .t { font-size: 12px; font-weight: 600; }
+#strip { width: 100%; height: 104px; display: block; cursor: crosshair; }
+#scrub { width: 100%; accent-color: var(--accent); margin: 6px 0 0; }
+.tip { position: absolute; pointer-events: none; z-index: 5; background: #e3edf4; color: #08121a; border-radius: 5px; padding: 7px 10px; font-size: 12px; line-height: 1.4;
+  max-width: 320px; box-shadow: 0 6px 18px rgba(0,0,0,.45); opacity: 0; transition: opacity .1s; transform: translateY(-100%); }
+.tip.show { opacity: 1; }
+.tip b { display: block; font-weight: 650; }
+.tip .r { font-family: var(--mono); opacity: .75; white-space: nowrap; }
+
+/* bottom row */
+.lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 1200px) { .lower { grid-template-columns: minmax(0, 1fr); } }
+.log { display: grid; gap: 1px; max-height: 300px; overflow-y: auto; }
+.log-head, .log-row { display: grid; grid-template-columns: 14px 84px minmax(0, 1fr) 76px; gap: 10px; align-items: center; }
+.log-head { font-size: 11.5px; color: var(--faint); padding: 0 8px 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.log-row { text-align: left; border: 0; border-radius: 3px; background: transparent; padding: 6px 8px; font-size: 12.5px; color: var(--ink); }
+.log-row:nth-child(odd) { background: rgba(255,255,255,.015); }
+.log-row:hover { background: var(--panel-2); }
+.log-row.cur { background: var(--panel-3); box-shadow: inset 2px 0 0 var(--accent); }
+.log-row .d { font-family: var(--mono); color: var(--muted); font-size: 11.5px; }
+.log-row .m { min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
+.log-row .m small { display: block; color: var(--faint); font-size: 10.5px; }
+.log-row .h { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-align: right; }
+.totals { display: grid; gap: 2px; overflow-x: auto; }
+.trow { display: grid; grid-template-columns: 14px minmax(130px, 180px) 46px 64px minmax(100px, 1fr) 92px; gap: 10px; align-items: center; font-size: 12.5px; min-width: 520px; padding: 6px 4px; border-radius: 3px; }
+.trow:not(.head):hover { background: var(--panel-2); }
+.trow.head { color: var(--faint); font-size: 11.5px; border-bottom: 1px solid var(--line); border-radius: 0; padding-bottom: 6px; margin-bottom: 4px; }
+.track { height: 10px; background: var(--line); border-radius: 3px; }
+.bar { height: 10px; min-width: 2px; border-radius: 0 3px 3px 0; background: var(--fault); }
+.bar.prot { background: var(--prot); }
+.trow .r { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* analysis services */
+:root { --warn: #fbb315; --warn-fill: rgba(251, 179, 21, .14); }
+.ico.warn { background: var(--warn); border-radius: 1px; width: 10px; height: 10px; }
+.ico.idle { background: var(--line-2); }
+.svc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-top: 6px; }
+.svc-head h2 { font-size: 13px; color: var(--ink); }
+.svc-head .sub { font-size: 12px; color: var(--faint); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.grid2.wl { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+@media (max-width: 1100px) { .grid2, .grid2.wl { grid-template-columns: minmax(0, 1fr); } }
+.pill.sm { padding: 4px 10px 4px 8px; font-size: 11px; }
+.pill.warn { background: var(--warn-fill); border-color: var(--warn); }
+.minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 2px 0 12px; }
+.mini { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; }
+.mini b { display: block; font: 600 19px/1.2 var(--sans); }
+.mini span { display: block; font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.resgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+@media (max-width: 640px) { .resgrid, .minis { grid-template-columns: minmax(0, 1fr); } }
+.res { display: grid; grid-template-columns: 11px minmax(0, 1fr) auto; gap: 8px; align-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font-size: 12px; }
+.res b { font-weight: 600; display: block; line-height: 1.2; }
+.res small { display: block; color: var(--faint); font-size: 10.5px; line-height: 1.25; }
+.res .rs { text-align: right; font: 600 11.5px var(--sans); color: var(--muted); }
+.res .rs small { font-weight: 400; }
+.res.on { border-color: var(--warn); background: var(--warn-fill); }
+.res.on .rs { color: var(--warn); }
+.pointer { margin-top: 10px; font-size: 12.5px; color: var(--muted); background: var(--panel-2); border-left: 2px solid var(--accent); border-radius: 3px; padding: 8px 10px; }
+.pointer b { color: var(--ink); }
+.h3 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 14px 0 6px; }
+.evlist { display: grid; gap: 2px; max-height: 236px; overflow-y: auto; }
+.evrow { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; font: inherit; font-size: 12.5px; color: var(--ink);
+  background: rgba(255,255,255,.015); border: 0; border-radius: 3px; padding: 6px 8px; cursor: pointer; }
+.evrow:hover { background: var(--panel-2); }
+.evrow.static { cursor: default; grid-template-columns: 14px minmax(0, 1fr) auto; }
+.evrow.static:hover { background: rgba(255,255,255,.015); }
+#twinList .evrow { grid-template-columns: 11px minmax(0, 1fr) auto; }
+.evrow.future { opacity: .5; }
+.evrow.act { background: var(--warn-fill); box-shadow: inset 2px 0 0 var(--warn); }
+.evrow .d { font: 11.5px var(--mono); color: var(--muted); }
+.evrow .m small { display: block; color: var(--faint); font-size: 10.5px; }
+.tag { font: 500 11px var(--sans); padding: 2px 7px; border-radius: 3px; white-space: nowrap; border: 1px solid var(--line-2); color: var(--muted); }
+.tag.ok { color: var(--ink); border-color: var(--ok); background: var(--ok-fill); }
+.tag.no { color: var(--ink); border-color: var(--fault); background: var(--fault-fill); }
+.tag.warnt { color: var(--ink); border-color: var(--warn); background: var(--warn-fill); }
+.arrow { font: 700 14px var(--mono); color: var(--muted); }
+.facts3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.facts3 .fact .chip { display: inline-block; margin-top: 3px; font: 500 11px var(--sans); color: var(--ink); background: var(--warn-fill); border: 1px solid var(--warn); border-radius: 3px; padding: 1px 6px; }
+.chartbox { position: relative; min-height: 60px; }
+.chartbox svg { display: block; }
+.chartbox .gl { stroke: var(--line); stroke-width: 1; }
+.chartbox .base { stroke: var(--line-2); }
+.chartbox .xt { stroke: var(--line-2); }
+.chartbox .ref { stroke: var(--muted); stroke-dasharray: 2 3; }
+.chartbox .yt, .chartbox .xl { font: 10.5px var(--mono); fill: var(--muted); }
+.chartbox .dl { font: 11px var(--sans); fill: var(--ink); }
+.chartbox .ln { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.chartbox .area { opacity: .85; stroke: var(--panel); stroke-width: 1; }
+.chartbox .nowl { stroke: var(--accent); stroke-width: 2; }
+.chartbox .xh { stroke: var(--ink); stroke-opacity: .5; stroke-width: 1; }
+.chartbox .sh.stop { fill: rgba(141, 164, 181, .16); }
+.chartbox .sh.curt { fill: url(#hatch); fill: rgba(141, 164, 181, .07); stroke: rgba(141,164,181,.3); stroke-dasharray: 2 3; }
+.chartbox .sh.icew { fill: rgba(251,179,21,.16); }
+.chartbox .sh.icel { fill: rgba(251,179,21,.36); }
+.nodata { display: grid; place-items: center; color: var(--faint); font-size: 12px; text-align: center; padding: 10px; border: 1px dashed var(--line); border-radius: 4px; min-height: 60px; }
+.ctip { position: absolute; top: 0; pointer-events: none; background: #e3edf4; color: #08121a; border-radius: 5px; padding: 6px 9px; font-size: 11.5px; line-height: 1.45; min-width: 160px; box-shadow: 0 6px 18px rgba(0,0,0,.45); opacity: 0; transition: opacity .08s; z-index: 4; }
+.ctip.show { opacity: 1; }
+.ctip .tt { font: 600 11px var(--mono); margin-bottom: 2px; }
+.ctip div { display: flex; align-items: center; gap: 6px; }
+.ctip i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.ctip b { margin-left: auto; font-family: var(--mono); padding-left: 10px; }
+.keys.small { margin: 6px 0 2px; }
+.swb { width: 14px; height: 9px; display: inline-block; border-radius: 2px; }
+.swb.stop { background: rgba(141, 164, 181, .35); } .swb.curt { border: 1px dashed rgba(141,164,181,.6); }
+.swb.icew { background: rgba(251,179,21,.3); } .swb.icel { background: rgba(251,179,21,.7); }
+.swl { width: 16px; height: 0; display: inline-block; border-top: 2px solid var(--accent); }
+.swl.ref { border-top: 1px dashed var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 5px 10px; font-size: 11.5px; background: var(--panel-2); color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line-2); }
+.seg button[aria-pressed="true"] { background: var(--panel-3); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+.tbl th { text-align: left; font-size: 11.5px; color: var(--faint); font-weight: 600; border-bottom: 1px solid var(--line); padding: 4px 6px; }
+.tbl td { padding: 5px 6px; border-bottom: 1px solid rgba(255,255,255,.03); font-family: var(--mono); font-size: 11.5px; }
+.tbl td:first-child { font-family: var(--sans); font-size: 12px; }
+.tbl .sw { width: 9px; height: 9px; display: inline-block; border-radius: 2px; margin-right: 7px; }
+.tbl tr.lowtrust td { background: var(--fault-fill); }
+.tbl .muted { color: var(--faint); font-family: var(--sans); }
+.wbar { display: flex; width: 120px; height: 8px; border-radius: 2px; overflow: hidden; gap: 1px; background: var(--line); }
+.wbar i { display: block; height: 100%; }
+.lossrows { display: grid; gap: 2px; }
+.lrow { display: grid; grid-template-columns: minmax(150px, 1.3fr) 56px minmax(80px, 1fr) 84px 50px; gap: 10px; align-items: center; font-size: 12.5px; padding: 4px; border-radius: 3px; }
+.lrow.head { font-size: 11.5px; color: var(--faint); border-bottom: 1px solid var(--line); border-radius: 0; }
+.lrow .r { text-align: right; font-family: var(--mono); font-size: 11.5px; }
+.lrow .track { height: 9px; }
+.lrow .track i { display: block; height: 100%; border-radius: 0 3px 3px 0; background: #338ced; }
+.lrow.hl { background: var(--warn-fill); }
+.flagic { display: inline-block; width: 9px; height: 9px; background: var(--warn); border-radius: 1px; margin-right: 7px; }
+.flagic.sm { width: 7px; height: 7px; margin: 0 0 1px 4px; vertical-align: middle; }
+.flag { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 12.5px; color: var(--muted);
+  background: var(--warn-fill); border: 1px solid var(--warn); border-radius: 4px; padding: 10px 12px; }
+.flag b { color: var(--ink); }
+.btn { font: inherit; font-size: 12px; }
+.btn.sm { padding: 5px 10px; }
+.note2 { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.doubt { margin-top: 10px; font-size: 12px; color: var(--muted); background: var(--panel-2); border-left: 2px solid var(--warn); border-radius: 3px; padding: 8px 10px; }
+.doubt b { color: var(--ink); }
+/* (i) info buttons: data source and reading notes, shown on hover, keyboard focus or click */
+.info { position: relative; display: inline-flex; text-transform: none; letter-spacing: 0; }
+.info-btn { width: 16px; height: 16px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; font: 600 10.5px/1 var(--sans);
+  color: var(--muted); background: var(--panel-2); border: 1px solid var(--line-2); cursor: help; }
+.info-btn:hover, .info.open .info-btn { color: #04121b; background: var(--accent); border-color: var(--accent); }
+.info-pop { position: absolute; top: calc(100% + 8px); left: -8px; z-index: 30; width: min(360px, 80vw); padding: 10px 12px; border-radius: 6px;
+  background: #e3edf4; color: #08121a; font: 400 12px/1.5 var(--sans); box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  display: none; }
+.info-pop::before { content: ""; position: absolute; top: -5px; left: var(--arrow, 13px); width: 10px; height: 10px; background: #e3edf4; transform: rotate(45deg); }
+.info-pop b { font-weight: 650; }
+.info:hover .info-pop, .info:focus-within .info-pop, .info.open .info-pop { display: block; }
+@media (prefers-reduced-motion: no-preference) { .info:hover .info-pop, .info:focus-within .info-pop, .info.open .info-pop { animation: popin .12s ease-out; } }
+@keyframes popin { from { opacity: 0; transform: translateY(-3px); } }
+.uflags { display: inline-flex; gap: 3px; margin-left: 6px; }
+.fl { font: 700 9.5px var(--sans); color: #101316; background: var(--warn); border-radius: 2px; padding: 1px 3px; }
+.unit .ust { display: flex; align-items: center; }
+@media (max-width: 1280px) { .unit .ust { display: none; } }
+@media (max-width: 560px) { .lrow { grid-template-columns: minmax(0, 1.4fr) minmax(40px, 1fr) 70px 44px; gap: 8px; } .lrow > :nth-child(2) { display: none; } }
+.logtools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.logtools select, .logtools button { padding: 5px 26px 5px 9px; font-size: 12px; }
+.logtools button { padding: 5px 10px; }
+
+footer { color: var(--faint); font-size: 12px; max-width: 110ch; padding: 0 2px; }
+footer p { margin: 6px 0; }
+footer b { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 12.5 L14 26"/><path d="M11 26 L17 26"/>
+          <path d="M14 11 L14 2.5"/><path d="M14 11 L6.6 15.3"/><path d="M14 11 L21.4 15.3"/>
+          <circle cx="14" cy="11" r="1.6" fill="currentColor"/>
+        </svg>
+      </div>
+      <div><h1>WindSense</h1><div class="prod">Asset monitoring</div></div>
+    </div>
+    <div class="site"><b>Penmanshiel Wind Farm</b>14 × Senvion MM82 (2.05 MW) · Jan 2019 to Jun 2021</div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#twinSec" class="on">Digital twin</a>
+      <a href="#replaySec">Replay</a>
+      <a href="#logSec">Fault log</a>
+      <a href="#analyticsSec">Analytics</a>
+      <a href="#compSec">Components</a>
+    </nav>
+    <div class="sysclock">
+      <span class="mode">Replay of SCADA data</span>
+      <div>
+        <div class="date" id="clock">—</div>
+        <div class="sub"><span class="live" id="live"></span><span id="clockSub">UTC · paused</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="Fleet figures"></section>
+
+  <div class="console" id="twinSec">
+    <section class="panel fleet" aria-label="Fleet at this moment">
+      <div class="phead"><h2>Fleet now <span class="info"><button type="button" class="info-btn" aria-label="About the fleet list" aria-expanded="false">i</button><span class="info-pop" role="tooltip"><b>Bar:</b> energy lost to logged stops over the whole period. <b>ARR</b> and <b>ICE</b> flags: a sensor residual alarm or an icing warning at the replay time. Penmanshiel has no turbine 03, so the numbers run T01, T02, T04 to T15.</span></span></h2><span class="sub" id="farmSum" aria-live="polite"></span></div>
+      <div class="units" id="farm" role="group" aria-label="Choose a turbine"></div>
+    </section>
+
+    <section class="panel twinpanel" aria-label="Digital twin">
+      <div class="viewport">
+        <svg id="twin" viewBox="0 0 960 600" role="img" aria-labelledby="diagTitle">
+          <defs>
+            <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="1" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="glowRed" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.5" result="b"/>
+              <feFlood flood-color="#f25f42" flood-opacity=".5"/><feComposite in2="b" operator="in" result="c"/>
+              <feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="glowViolet" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.5" result="b"/>
+              <feFlood flood-color="#9a7cf5" flood-opacity=".5"/><feComposite in2="b" operator="in" result="c"/>
+              <feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <linearGradient id="floorFade" x1="0" y1="440" x2="0" y2="600" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="1"/>
+            </linearGradient>
+            <mask id="floorMask"><rect x="0" y="0" width="960" height="600" fill="url(#floorFade)"/></mask>
+          </defs>
+          <g id="floor" class="floor" mask="url(#floorMask)"></g>
+          <g id="model" filter="url(#glow)"></g>
+          <g id="rotorLayer" filter="url(#glow)"></g>
+          <g id="hubLayer" filter="url(#glow)"></g>
+          <g id="callouts"></g>
+        </svg>
+        <div class="ov tl">
+          <div class="t1">Digital twin</div>
+          <div class="t2" id="diagTitle">Turbine</div>
+          <div class="t3">Senvion MM82 · 2.05 MW · 82 m rotor</div>
+        </div>
+        <div class="ov tr">
+          <div id="pill" class="pill"><span class="ico"></span><span>Running</span></div>
+          <div class="rot" id="rotTxt">Rotor turning</div>
+        </div>
+      </div>
+      <div class="twinfoot">
+        <span class="keys">
+          <span class="key"><span class="ico fault"></span>Fault in progress</span>
+          <span class="key"><span class="ico prot"></span>Storm stop in progress</span>
+          <span class="key"><span class="ico recent"></span>Fault ended in last 72 h</span>
+          <span class="key"><span class="ico" style="background:var(--wire)"></span>No stop</span>
+        </span>
+        <span class="info"><button type="button" class="info-btn" aria-label="How to use the digital twin" aria-expanded="false">i</button><span class="info-pop" role="tooltip">Click a component or its label to jump to its next fault on this turbine. Stop counts on the labels cover the whole period, Jan 2019 to Jun 2021. The twin is a schematic, not a CAD model.</span></span>
+      </div>
+    </section>
+
+    <div class="rcol">
+      <section class="panel alarm" aria-live="polite" aria-label="Alarm">
+        <div class="phead"><h2 id="alarmTitle">Active alarm</h2></div>
+        <div id="status"></div>
+      </section>
+      <section class="panel" aria-label="Turbine health">
+        <div class="phead"><h2 id="healthTitle">Turbine health</h2></div>
+        <div id="health"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel" id="replaySec" aria-label="Replay controls and timeline">
+    <div class="replay">
+      <div class="transport">
+        <label class="field" for="turbine">Unit <select id="turbine"></select></label>
+        <div class="tbtns" role="group" aria-label="Playback">
+          <button id="prev" type="button" title="Jump to the previous fault"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h2v10H1zM11 1v10L4 6z"/></svg>Prev</button>
+          <button id="play" type="button" aria-pressed="false">Play</button>
+          <button id="next" type="button" title="Jump to the next fault">Next<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 1h2v10H9zM1 1v10l7-5z"/></svg></button>
+        </div>
+        <label class="field" for="speed">Speed
+          <select id="speed">
+            <option value="3600000">1 hour / s</option>
+            <option value="21600000" selected>6 hours / s</option>
+            <option value="86400000">1 day / s</option>
+            <option value="604800000">1 week / s</option>
+          </select>
+        </label>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-head">
+          <span class="t" id="tlTitle">Fault timeline</span>
+          <span class="keys">
+            <span class="key"><span class="ico fault"></span>Fault stop (bar height = downtime)</span>
+            <span class="key"><span class="ico prot"></span>Storm protection stop</span>
+            <span class="key"><span class="ico warn"></span>Lanes: sensor alarm (ARR), icing warning (faint) and icing logged (solid)</span>
+          </span>
+        </div>
+        <canvas id="strip" tabindex="0" aria-label="Fault timeline for the selected turbine. Click to jump to a time; hover to see a fault."></canvas>
+        <input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Simulated time">
+        <div class="tip" id="tip" role="tooltip"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="svc-head" id="analyticsSec">
+    <h2>Analysis services</h2>
+  </div>
+  <div class="grid2">
+    <section class="panel" id="arrPanel" aria-label="Sensor fault alarms"></section>
+    <section class="panel" id="icePanel" aria-label="Icing warning"></section>
+  </div>
+  <div class="grid2 wl">
+    <section class="panel" id="trendPanel" aria-label="Live trends"></section>
+    <section class="panel" id="fusionPanel" aria-label="Wind fusion"></section>
+  </div>
+  <div class="grid2">
+    <section class="panel" id="lossPanel" aria-label="Lost energy by cause"></section>
+    <section class="panel" id="healthPanel" aria-label="Thermal twin and fleet drift"></section>
+  </div>
+
+  <div class="lower">
+    <section class="panel" id="logSec" aria-label="Fault log">
+      <div class="phead"><h2>Fault log</h2>
+        <div class="logtools">
+          <select id="logPart" aria-label="Filter by component"><option value="">All components</option></select>
+          <select id="logKind" aria-label="Filter by kind of stop"><option value="">Fault and storm stops</option><option value="fault">Fault stops only</option><option value="prot">Storm stops only</option></select>
+          <button type="button" id="exportCsv" title="Download the stops shown, for the selected turbine up to the replay time">Export CSV</button>
+        </div></div>
+      <div class="log-head"><span></span><span>Date</span><span>Message · component</span><span style="text-align:right">Stopped</span></div>
+      <div class="log" id="log"></div>
+    </section>
+    <section class="panel" id="compSec" aria-label="Losses by component">
+      <div class="phead">
+        <h2 id="totTitle">Losses by component</h2>
+        <span class="keys">
+          <span class="key"><span class="ico fault"></span>Fault stops</span>
+          <span class="key"><span class="ico prot"></span>Storm stops</span>
+        </span>
+      </div>
+      <div class="totals" id="totals"></div>
+    </section>
+  </div>
+
+</main>
+
+<script src="faults.js"></script>
+<script src="analysis.js"></script>
+<script src="series.js"></script>
+<script>
+(function () {
+  const PARTS = {
+    pitch: { name: "Hub & pitch system", short: "Hub & pitch" },
+    shaft: { name: "Main shaft", short: "Main shaft" },
+    gearbox: { name: "Gearbox & lubrication", short: "Gearbox" },
+    brake: { name: "Mechanical brake", short: "Brake" },
+    generator: { name: "Generator", short: "Generator" },
+    converter: { name: "Frequency converter", short: "Converter" },
+    controller: { name: "Controller & UPS", short: "Controller & UPS" },
+    yaw: { name: "Yaw drive", short: "Yaw drive" },
+    sensors: { name: "Wind sensors", short: "Wind sensors" },
+    safety: { name: "Nacelle safety", short: "Nacelle safety" },
+    tower: { name: "Tower", short: "Tower" },
+  };
+  const RECENT_MS = 72 * 3600e3;
+  const $ = (id) => document.getElementById(id);
+  const fmtDate = (ms) => new Date(ms).toISOString().slice(0, 16).replace("T", " ");
+  const fmtDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+  const fmtHours = (h) => (h < 1 ? Math.max(1, Math.round(h * 60)) + " min" : h < 48 ? h.toFixed(1) + " h" : (h / 24).toFixed(1) + " days");
+  const fmtEnergy = (k) => (k >= 1000 ? (k / 1000).toFixed(1) + " MWh" : Math.round(k) + " kWh");
+  const fmtInt = (n) => Math.round(n).toLocaleString("en-GB");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PLAY_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>';
+  const PAUSE_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>';
+  const NS = "http://www.w3.org/2000/svg";
+
+  let events = [], byTurbine = {}, turbines = [], warn = {}, turbKwh = {}, farmKwh = 0;
+  let t0 = 0, t1 = 0, now = 0, sel = "14", playing = false, lastSig = "";
+  let barHits = [];
+  const HOOKS = [], LANES = [], READY = [];
+  let isReady = false;
+
+  function store(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+  function recall(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+  /* ---------- wireframe digital twin ---------- */
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function box3d(p, x, y, w, h, d) {
+    const dy = d * 0.6;
+    el("path", { d: `M${x} ${y} L${x + d} ${y - dy} L${x + w + d} ${y - dy} L${x + w} ${y} Z` }, p);
+    el("path", { d: `M${x + w} ${y} L${x + w + d} ${y - dy} L${x + w + d} ${y + h - dy} L${x + w} ${y + h} Z` }, p);
+    el("rect", { x, y, width: w, height: h }, p);
+  }
+  function cyl(p, x, y, w, h, ribs) {
+    el("rect", { x, y, width: w, height: h }, p);
+    el("ellipse", { cx: x, cy: y + h / 2, rx: h * 0.16, ry: h / 2 }, p);
+    for (let i = 1; i <= (ribs || 0); i++) el("ellipse", { class: "ln", cx: x + (w * i) / (ribs + 1), cy: y + h / 2, rx: h * 0.16, ry: h / 2 }, p);
+    el("ellipse", { cx: x + w, cy: y + h / 2, rx: h * 0.16, ry: h / 2 }, p);
+  }
+  const part = (p, name) => el("g", { class: "part", "data-part": name }, p);
+
+  function buildTwin() {
+    // perspective floor grid
+    const floor = $("floor"), vx = 480, vy = 360;
+    for (let x = -1200; x <= 2160; x += 80) el("line", { x1: vx + (x - vx) / 3, y1: 440, x2: x, y2: 600 }, floor);
+    for (let i = 0; i <= 8; i++) { const y = 440 + 160 * Math.pow(i / 8, 1.7); el("line", { x1: 0, y1: y, x2: 960, y2: y }, floor); }
+    el("ellipse", { class: "found", cx: 480, cy: 582, rx: 70, ry: 13 }, floor);
+    el("ellipse", { class: "found", cx: 480, cy: 582, rx: 110, ry: 21, "stroke-dasharray": "3 5" }, floor);
+
+    const m = $("model");
+    // tower
+    const tw = part(m, "tower"), cx = 480, top = 296, base = 582, hwT = 14, hwB = 25;
+    el("path", { d: `M${cx - hwT} ${top} L${cx - hwB} ${base} L${cx + hwB} ${base} L${cx + hwT} ${top} Z` }, tw);
+    for (let y = top + 22; y < base - 6; y += 26) { const hw = hwT + ((hwB - hwT) * (y - top)) / (base - top); el("ellipse", { class: "ln", cx, cy: y, rx: hw, ry: hw * 0.28 }, tw); }
+    for (const f of [-0.55, 0, 0.55]) el("path", { class: "ln", d: `M${cx + f * hwT} ${top} L${cx + f * hwB} ${base}` }, tw);
+    el("ellipse", { cx, cy: base, rx: hwB, ry: hwB * 0.28 }, tw);
+    el("rect", { x: cx - 6, y: base - 30, width: 12, height: 22, rx: 2 }, tw);
+    // yaw bearing and drives
+    const yaw = part(m, "yaw");
+    el("rect", { x: 456, y: 279, width: 7, height: 13, rx: 1 }, yaw);
+    el("rect", { x: 497, y: 279, width: 7, height: 13, rx: 1 }, yaw);
+    el("ellipse", { cx: 480, cy: 294, rx: 26, ry: 7 }, yaw);
+    el("ellipse", { class: "ln", cx: 480, cy: 294, rx: 18, ry: 4.5 }, yaw);
+    // nacelle shell
+    const sh = el("g", { class: "shell" }, m), x0 = 300, x1 = 660, ay = 240, r0 = 42, r1 = 50;
+    const ry = (x) => r0 + ((r1 - r0) * (x - x0)) / (x1 - x0);
+    el("path", { d: `M${x0} ${ay - r0} L${x1} ${ay - r1} A26 ${r1} 0 0 1 ${x1} ${ay + r1} L${x0} ${ay + r0} Z` }, sh);
+    for (let k = 1; k <= 9; k++) { const x = x0 + k * 36; el("ellipse", { class: "rib", cx: x, cy: ay, rx: ry(x) * 0.2, ry: ry(x) }, sh); }
+    for (const f of [-0.72, -0.36, 0.36, 0.72]) el("path", { class: "lng", d: `M${x0} ${ay + f * r0} L${x1} ${ay + f * r1}` }, sh);
+    el("path", { class: "lng", d: `M${x0 + 8} ${ay + r0 + 3} L${x1 + 6} ${ay + r1 + 3}` }, sh);
+    // drive train and cabinets
+    const shaft = part(m, "shaft"); cyl(shaft, 304, 231, 94, 18, 2); box3d(shaft, 326, 220, 24, 40, 8);
+    const gb = part(m, "gearbox"); box3d(gb, 404, 208, 64, 64, 12);
+    for (const x of [420, 436, 452]) el("path", { class: "ln", d: `M${x} 208 L${x} 272` }, gb);
+    el("circle", { class: "ln", cx: 436, cy: 240, r: 16 }, gb);
+    const br = part(m, "brake"); el("ellipse", { cx: 484, cy: 240, rx: 5, ry: 25 }, br); el("rect", { x: 479, y: 211, width: 10, height: 9, rx: 1.5 }, br);
+    const gen = part(m, "generator"); cyl(gen, 496, 214, 80, 52, 3);
+    const conv = part(m, "converter"); box3d(conv, 588, 203, 52, 34, 10);
+    for (const x of [598, 608, 618, 628]) el("path", { class: "ln", d: `M${x} 208 L${x} 232` }, conv);
+    const ctl = part(m, "controller"); box3d(ctl, 588, 250, 52, 28, 10);
+    el("rect", { class: "ln", x: 596, y: 256, width: 14, height: 9 }, ctl); el("path", { class: "ln", d: "M616 258 L632 258 M616 263 L632 263 M616 268 L628 268" }, ctl);
+    const saf = part(m, "safety"); el("rect", { x: 352, y: 186, width: 18, height: 10, rx: 2 }, saf); el("circle", { cx: 361, cy: 181, r: 4 }, saf);
+    const sen = part(m, "sensors");
+    el("path", { class: "ln", d: "M640 191 L640 140 M616 192 L616 154", "stroke-opacity": 1, "stroke-width": 1.2 }, sen);
+    for (const [dx, dy] of [[-13, 2], [13, 2], [0, -7]]) { el("path", { class: "ln", d: `M640 140 L${640 + dx} ${140 + dy}` }, sen); el("circle", { cx: 640 + dx, cy: 140 + dy, r: 3.6 }, sen); }
+    el("path", { d: "M616 154 L596 148 L596 160 Z" }, sen); el("circle", { cx: 616, cy: 154, r: 2.4 }, sen);
+    // rotor: drawn in its own plane, squashed to look oblique
+    const rp = el("g", { transform: "translate(268 240) scale(0.38 1)" }, $("rotorLayer"));
+    const rotor = el("g", { id: "rotor" }, rp);
+    for (let k = 0; k < 3; k++) {
+      const b = el("g", { transform: `rotate(${k * 120})` }, rotor);
+      el("path", { class: "blade", d: "M-10 -26 C-22 -62 -20 -92 -14 -130 L-4 -226 L0 -230 L4 -226 L10 -130 C14 -92 16 -62 10 -26 Z" }, b);
+      el("path", { class: "blade-ln", d: "M0 -28 L0 -226 M-17 -70 L15 -70 M-15 -110 L12 -110 M-11 -150 L9 -150 M-8 -190 L6 -190" }, b);
+      el("ellipse", { class: "part", "data-part": "pitch", cx: 0, cy: -27, rx: 13, ry: 4.5 }, b);
+    }
+    // hub and spinner
+    const hub = part($("hubLayer"), "pitch");
+    el("path", { d: "M300 196 C270 198 242 218 234 240 C242 262 270 282 300 284 Z" }, hub);
+    for (const f of [-0.62, -0.22, 0.22, 0.62]) el("path", { class: "ln", d: `M234 240 Q${266} ${240 + f * 40} 300 ${240 + f * 44}` }, hub);
+    el("ellipse", { cx: 300, cy: 240, rx: 11, ry: 44 }, hub);
+    el("circle", { cx: 266, cy: 240, r: 5 }, hub);
+
+    // callouts: label box, leader line, anchor point
+    const C = [
+      ["safety", "L", 104, 361, 186], ["pitch", "L", 168, 250, 226], ["shaft", "L", 330, 340, 252],
+      ["gearbox", "L", 402, 428, 272], ["yaw", "L", 474, 470, 297],
+      ["sensors", "R", 96, 642, 134], ["converter", "R", 172, 640, 214], ["controller", "R", 250, 640, 266],
+      ["generator", "R", 332, 552, 266], ["brake", "R", 412, 486, 262], ["tower", "R", 492, 494, 470],
+    ];
+    const g = $("callouts"), W = 176, H = 42;
+    for (const [p, side, y, ax, ay2] of C) {
+      const bx = side === "L" ? 18 : 960 - 18 - W;
+      const ex = side === "L" ? bx + W : bx, mx = side === "L" ? ex + 26 : ex - 26;
+      const c = el("g", { class: "callout", "data-label": p }, g);
+      el("path", { class: "lead", d: `M${ex} ${y + H / 2} L${mx} ${y + H / 2} L${ax} ${ay2}` }, c);
+      el("circle", { class: "ring", cx: ax, cy: ay2, r: 6 }, c);
+      el("circle", { class: "anchor", cx: ax, cy: ay2, r: 2.4 }, c);
+      el("rect", { class: "cbox", x: bx, y, width: W, height: H, rx: 3 }, c);
+      el("rect", { class: "tick", x: side === "L" ? bx : bx + W - 3, y: y + 8, width: 3, height: H - 16 }, c);
+      const tx = bx + 12;
+      el("text", { class: "cname", x: tx, y: y + 17 }, c).textContent = PARTS[p].short;
+      el("text", { class: "cstate", x: tx, y: y + 32 }, c).textContent = "Normal";
+      el("text", { class: "ccount", x: bx + W - 10, y: y + 32, "text-anchor": "end" }, c).textContent = "";
+    }
+  }
+
+  /* ---------- data and state ---------- */
+  function stateAt(turb, t) {
+    const list = byTurbine[turb] || [];
+    const active = [], recent = [];
+    for (const ev of list) {
+      if (ev.sMs > t) break;
+      if (ev.eMs > t) active.push(ev);
+      else if (t - ev.eMs < RECENT_MS) recent.push(ev);
+    }
+    const kind = active.some((e) => !e.prot) ? "fault" : active.length ? "prot" : "ok";
+    return { active, recent, kind };
+  }
+
+  function downHours(list) {
+    // union of stop intervals, so overlapping records are not counted twice
+    let total = 0, curS = -1, curE = -1;
+    for (const e of list) {
+      const s = Math.max(e.sMs, t0), en = Math.min(e.eMs, t1);
+      if (en <= s) continue;
+      if (s > curE) { if (curE > curS) total += curE - curS; curS = s; curE = en; } else curE = Math.max(curE, en);
+    }
+    if (curE > curS) total += curE - curS;
+    return total / 3600e3;
+  }
+
+  const kpi = (cls, l, v) => `<div class="panel kpi ${cls === "now" ? "group-now" : ""}"><div class="l">${l}</div><span class="v">${v}</span></div>`;
+
+  function buildStatic() {
+    const faults = events.filter((e) => !e.prot), prot = events.filter((e) => e.prot);
+    farmKwh = events.reduce((a, e) => a + e.kwh, 0);
+    const hrs = events.reduce((a, e) => a + e.h, 0);
+    for (const t of turbines) turbKwh[t] = byTurbine[t].reduce((a, e) => a + e.kwh, 0);
+    $("kpis").innerHTML =
+      kpi("now", '<span class="ico"></span>Running now', `<span id="kRun">–</span><small> / ${turbines.length}</small>`) +
+      kpi("now", '<span class="ico fault"></span>In fault stop now', '<span id="kFault">–</span>') +
+      kpi("now", '<span class="ico prot"></span>In storm stop now', '<span id="kProt">–</span>') +
+      kpi("", "Fault stops, 2019–21", fmtInt(faults.length)) +
+      kpi("", "Storm stops, 2019–21", fmtInt(prot.length)) +
+      kpi("", "Energy lost, 2019–21", `${fmtInt(farmKwh / 1000)}<small> MWh</small>`) +
+      kpi("", "Turbine downtime, 2019–21", `${fmtInt(hrs)}<small> h</small>`);
+    const selEl = $("turbine");
+    selEl.innerHTML = turbines.map((t) => `<option value="${t}">T${t}</option>`).join("");
+    selEl.value = sel;
+    const maxK = Math.max(...turbines.map((t) => turbKwh[t]));
+    $("farm").innerHTML = turbines.map((t) => `<button class="unit" type="button" data-t="${t}" aria-pressed="false">
+        <span class="ico"></span><span class="uname">T${t}</span><span class="ust"><span class="txt">Running</span><span class="uflags"></span></span><span class="ukwh">${fmtEnergy(turbKwh[t])}</span>
+        <span class="ubar"><i style="width:${(turbKwh[t] / maxK) * 100}%"></i></span></button>`).join("");
+  }
+
+  /* ---------- timeline ---------- */
+  function drawStrip() {
+    const c = $("strip"), dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    if (!w) return;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    const css = getComputedStyle(document.documentElement);
+    const col = (n) => css.getPropertyValue(n).trim();
+    const x = (ms) => ((ms - t0) / (t1 - t0)) * w;
+    const laneH = 8, laneGap = 4, base = h - 18 - LANES.length * (laneH + laneGap), top = 8;
+    g.font = "11px " + col("--mono");
+    const narrow = w < 640;
+    for (let y = new Date(t0).getUTCFullYear(); y <= new Date(t1).getUTCFullYear(); y++) {
+      for (const m of [0, 3, 6, 9]) {
+        const ms = Date.UTC(y, m, 1);
+        if (ms < t0 || ms > t1) continue;
+        const xx = Math.round(x(ms)) + 0.5;
+        g.strokeStyle = m === 0 ? col("--line-2") : col("--line"); g.lineWidth = 1;
+        g.beginPath(); g.moveTo(xx, top); g.lineTo(xx, base); g.stroke();
+        if (m === 0 || (m === 6 && !narrow)) {
+          g.fillStyle = col("--muted");
+          g.fillText(narrow ? String(y) : (m === 0 ? "Jan " : "Jul ") + y, Math.min(xx + 4, w - (narrow ? 34 : 62)), h - 3);
+        }
+      }
+    }
+    g.fillStyle = "rgba(255,255,255,.025)"; g.fillRect(0, top, x(now), base - top);
+    g.strokeStyle = col("--line-2"); g.beginPath(); g.moveTo(0, base + 0.5); g.lineTo(w, base + 0.5); g.stroke();
+    const maxH = Math.log10(1 + 80);
+    const list = byTurbine[sel] || [];
+    barHits = [];
+    for (const pass of [true, false]) {
+      g.fillStyle = pass ? col("--prot") : col("--fault");
+      for (const ev of list) {
+        if (ev.prot !== pass) continue;
+        const bh = Math.max(4, Math.min(1, Math.log10(1 + ev.h) / maxH) * (base - top - 4));
+        const bx = Math.round(x(ev.sMs)) - 1;
+        roundTop(g, bx, base - bh, 3, bh);
+        barHits.push({ x: bx + 1.5, y: base - bh, ev });
+      }
+    }
+    LANES.forEach((ln, i) => {
+      const y = base + laneGap + i * (laneH + laneGap);
+      g.fillStyle = "rgba(255,255,255,.03)"; g.fillRect(0, y, w, laneH);
+      try { ln.draw(g, x, y, laneH, w, t0, t1); } catch (err) { console.error(err); }
+    });
+    const nx = Math.round(x(now));
+    g.shadowBlur = 0;
+    g.fillStyle = col("--accent");
+    g.fillRect(nx - 1, top - 2, 2, base - top + 2);
+    g.beginPath(); g.moveTo(nx - 5, top - 6); g.lineTo(nx + 5, top - 6); g.lineTo(nx, top); g.closePath(); g.fill();
+    g.shadowBlur = 0;
+  }
+  function roundTop(g, x, y, w, h) {
+    const r = Math.min(1.5, h / 2);
+    g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y);
+    g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h); g.closePath(); g.fill();
+  }
+  function stripHover(e) {
+    const r = $("strip").getBoundingClientRect(), mx = e.clientX - r.left;
+    let best = null, bd = 6;
+    for (const b of barHits) { const d = Math.abs(b.x - mx); if (d < bd || (d === bd && best && b.y < best.y)) { bd = d; best = b; } }
+    const tip = $("tip");
+    if (!best) { tip.classList.remove("show"); return; }
+    const ev = best.ev;
+    tip.innerHTML = `<b>${esc(ev.m)}</b>${PARTS[ev.p].name}${ev.prot ? ", storm protection" : ""}<div class="r">${fmtDate(ev.sMs)} · ${fmtHours(ev.h)} · ${fmtEnergy(ev.kwh)}</div>`;
+    const tr = $("timeline").getBoundingClientRect();
+    const left = Math.max(0, Math.min(tr.width - 320, best.x + (r.left - tr.left) + 10));
+    tip.style.left = left + "px"; tip.style.top = (r.top - tr.top + best.y - 8) + "px";
+    tip.classList.add("show");
+  }
+
+  /* ---------- renderers ---------- */
+  function setPartStates(st) {
+    const map = {};
+    for (const ev of st.recent) map[ev.p] = "recent";
+    for (const ev of st.active) map[ev.p] = ev.prot && map[ev.p] !== "active" ? "prot" : "active";
+    document.querySelectorAll(".part").forEach((el) => {
+      const s = map[el.dataset.part];
+      el.classList.toggle("active", s === "active");
+      el.classList.toggle("prot", s === "prot");
+      el.classList.toggle("recent", s === "recent");
+    });
+    document.querySelectorAll(".callout").forEach((el) => {
+      const s = map[el.dataset.label];
+      el.classList.remove("active", "prot", "recent");
+      if (s) el.classList.add(s);
+      el.querySelector(".cstate").textContent = s === "active" ? "▲ Fault stop" : s === "prot" ? "◆ Storm stop" : s === "recent" ? "Fault in last 72 h" : "Normal";
+    });
+  }
+
+  function eventCard(ev, lead) {
+    const links = (warn[ev.m] || []).map((l) => `<b>${esc(l.warning)}</b> (${Math.round(l.share * 100)}% of these)`).join(", ");
+    const gen = ev.gen == null ? "—" : ev.gen ? "Yes" : "No";
+    const fact = (l, v, k) => `<div class="fact${k ? " big" : ""}"><span class="l">${l}</span><span class="v">${v}</span></div>`;
+    return `${lead ? `<p class="lead-in">${lead}</p>` : ""}
+      <div class="part-name">${PARTS[ev.p].name}${ev.prot ? " · storm protection" : ""}</div>
+      <div class="msg">${esc(ev.m)}</div>
+      <div class="facts">
+        ${fact("Stopped for", fmtHours(ev.h), 1)}
+        ${fact("Energy lost", fmtEnergy(ev.kwh), 1)}
+        <div class="fact wide"><span class="l">Started (UTC)</span><span class="v">${fmtDate(ev.sMs)}</span></div>
+        ${fact("Wind before", ev.w == null ? "—" : ev.w + " m/s")}
+        ${fact("Air temp before", ev.temp == null ? "—" : ev.temp + " °C")}
+        ${fact("Generating before stop", gen)}
+        ${fact("Ended (UTC)", fmtDate(ev.eMs).slice(5))}
+      </div>
+      ${links ? `<div class="warnlink">Usually preceded by ${links}.</div>` : ""}`;
+  }
+
+  function renderStatus(st) {
+    const label = st.kind === "fault" ? "Fault stop" : st.kind === "prot" ? "Storm stop" : "Running";
+    const pill = $("pill");
+    pill.className = "pill " + (st.kind === "ok" ? "" : st.kind);
+    pill.innerHTML = `<span class="ico ${st.kind === "ok" ? "" : st.kind}"></span><span>${label}</span>`;
+    $("rotTxt").textContent = st.kind === "ok" ? "Rotor turning" : "Rotor stopped";
+    let html;
+    if (st.active.length) {
+      $("alarmTitle").textContent = st.active.length > 1 ? `Active alarms (${st.active.length})` : "Active alarm";
+      html = st.active.map((e) => eventCard(e)).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">');
+    } else {
+      $("alarmTitle").textContent = "Last event";
+      const past = (byTurbine[sel] || []).filter((e) => e.eMs <= now);
+      const last = past[past.length - 1];
+      html = last
+        ? eventCard(last, `No alarm active. This stop ended ${fmtHours((now - last.eMs) / 3600e3)} ago.`)
+        : `<p class="empty">No stops logged for T${sel} before this time. Press play or jump to the next fault.</p>`;
+    }
+    $("status").innerHTML = html;
+  }
+
+  function logRows() {
+    const part = $("logPart").value, kind = $("logKind").value;
+    return (byTurbine[sel] || []).filter((e) => e.sMs <= now && (!part || e.p === part) && (!kind || (kind === "prot") === e.prot));
+  }
+  function exportCsv() {
+    const rows = logRows();
+    const q = (v) => (v == null ? "" : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
+    const part = $("logPart").value, kind = $("logKind").value;
+    const lines = [
+      "# WindSense export (Penmanshiel wind farm, controller fault stops)",
+      `# Turbine: T${sel}`,
+      `# Period: ${fmtDate(t0)} to ${fmtDate(now)} UTC (start of data to the replay time)`,
+      `# Filter: component = ${part ? PARTS[part].name : "all"}; stops = ${kind === "fault" ? "fault stops only" : kind === "prot" ? "storm stops only" : "fault and storm stops"}`,
+      `# Rows: ${rows.length}. Source: results_all/fault_events.csv via build_data.py`,
+      "turbine,start_utc,end_utc,message,component,kind,hours,energy_lost_kwh,wind_before_ms,air_temp_before_c,generating_before_stop",
+      ...rows.map((e) => [`T${e.t}`, e.s, e.e, e.m, PARTS[e.p].name, e.prot ? "storm protection stop" : "fault stop", e.h, e.kwh, e.w, e.temp, e.gen == null ? "" : e.gen ? "yes" : "no"].map(q).join(",")),
+    ];
+    const url = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `windsense_T${sel}_${fmtDay(now)}_${part || "all"}_${kind || "all"}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function renderLog(st) {
+    const cur = new Set(st.active.map((e) => e.sMs));
+    const shown = logRows();
+    const past = shown.slice(-40).reverse();
+    $("log").innerHTML = past.length
+      ? past.map((e) => `<button class="log-row ${cur.has(e.sMs) ? "cur" : ""}" type="button" data-s="${e.sMs}">
+          <span class="ico ${e.prot ? "prot" : "fault"}"></span>
+          <span class="d">${fmtDay(e.sMs)}</span>
+          <span class="m">${esc(e.m)}<small>${PARTS[e.p].name}</small></span>
+          <span class="h">${fmtHours(e.h)}</span></button>`).join("")
+      : `<p class="empty" style="padding:8px">Nothing logged before this date.</p>`;
+  }
+
+  function renderFarm() {
+    let nF = 0, nP = 0;
+    document.querySelectorAll(".unit").forEach((el) => {
+      const st = stateAt(el.dataset.t, now);
+      if (st.kind === "fault") nF++; else if (st.kind === "prot") nP++;
+      el.classList.toggle("fault", st.kind === "fault");
+      el.classList.toggle("prot", st.kind === "prot");
+      el.setAttribute("aria-pressed", String(el.dataset.t === sel));
+      el.querySelector(".ico").className = "ico " + (st.kind === "ok" ? "" : st.kind);
+      el.querySelector(".ust .txt").textContent = st.kind === "fault" ? "Fault stop" : st.kind === "prot" ? "Storm stop" : "Running";
+    });
+    const nOk = turbines.length - nF - nP;
+    $("farmSum").textContent = `${nOk} running · ${nF} fault · ${nP} storm`;
+    $("kRun").textContent = nOk; $("kFault").textContent = nF; $("kProt").textContent = nP;
+  }
+
+  function ring(pct, colour, label) {
+    const r = 29, c = 2 * Math.PI * r, p = Math.max(0, Math.min(1, pct));
+    return `<div class="ringbox"><svg viewBox="0 0 74 74" aria-hidden="true">
+      <circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/>
+      <circle cx="37" cy="37" r="${r}" fill="none" stroke="${colour}" stroke-width="6" stroke-linecap="round"
+        stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 37 37)"/>
+      <text class="rv" x="37" y="42" text-anchor="middle">${(pct * 100).toFixed(pct < 0.1 ? 1 : 0)}%</text></svg>
+      <div class="rl">${label}</div></div>`;
+  }
+
+  function renderHealth() {
+    const list = byTurbine[sel] || [];
+    const periodH = (t1 - t0) / 3600e3, down = downHours(list);
+    const kwh = turbKwh[sel] || 0, nProt = list.filter((e) => e.prot).length;
+    $("healthTitle").textContent = `T${sel} health, 2019–21`;
+    $("health").innerHTML = `<div class="rings">
+        ${ring(1 - down / periodH, "var(--ok)", "Time outside logged stops")}
+        ${ring(farmKwh ? kwh / farmKwh : 0, "var(--fault)", "Share of farm energy lost")}
+        ${ring(list.length ? nProt / list.length : 0, "var(--prot)", "Stops that were storm stops")}
+      </div>
+      <div class="stats">
+        <div>Stops<b>${list.length}</b></div>
+        <div>Downtime<b>${fmtInt(down)} h</b></div>
+        <div>Energy lost<b>${fmtEnergy(kwh)}</b></div>
+      </div>`;
+  }
+
+  function renderTotals() {
+    const list = byTurbine[sel] || [];
+    const agg = {};
+    for (const e of list) {
+      const a = (agg[e.p] ||= { n: 0, h: 0, kwh: 0, prot: e.prot });
+      a.n++; a.h += e.h; a.kwh += e.kwh;
+    }
+    document.querySelectorAll(".callout").forEach((c) => {
+      const a = agg[c.dataset.label];
+      c.querySelector(".ccount").textContent = a ? `${a.n} stop${a.n === 1 ? "" : "s"}` : "0 stops";
+    });
+    const rows = Object.entries(agg).sort((a, b) => b[1].kwh - a[1].kwh);
+    const max = Math.max(1, ...rows.map((r) => r[1].kwh));
+    $("totTitle").textContent = `Losses by component · T${sel}`;
+    $("totals").innerHTML =
+      `<div class="trow head"><span></span><span>Component</span><span class="r">Stops</span><span class="r">Down</span><span>Energy lost</span><span class="r"></span></div>` +
+      rows.map(([p, a]) => `<div class="trow"><span class="ico ${a.prot ? "prot" : "fault"}"></span><span>${PARTS[p].name}</span><span class="r">${a.n}</span><span class="r">${fmtInt(a.h)} h</span>
+        <span class="track"><div class="bar ${a.prot ? "prot" : ""}" style="width:${(a.kwh / max) * 100}%"></div></span><span class="r">${fmtEnergy(a.kwh)}</span></div>`).join("");
+  }
+
+  function render(force) {
+    $("clock").textContent = fmtDate(now);
+    $("scrub").value = Math.round(((now - t0) / (t1 - t0)) * 1000);
+    const st = stateAt(sel, now);
+    const sig = sel + "|" + st.active.map((e) => e.sMs).join() + "|" + st.recent.map((e) => e.sMs).join() + "|" + Math.floor(now / 3600e3);
+    drawStrip();
+    if (force || sig !== lastSig) {
+      lastSig = sig;
+      setPartStates(st);
+      renderStatus(st);
+      renderLog(st);
+      renderFarm();
+    }
+    rotorTarget = st.kind === "ok" ? 0.9 : 0;
+    for (const fn of HOOKS) { try { fn(force); } catch (err) { console.error(err); } }
+  }
+
+  function select(t) {
+    sel = t; $("turbine").value = t; store("windsense-turbine", t);
+    $("diagTitle").textContent = `Turbine T${t}`;
+    $("tlTitle").textContent = `Fault timeline · T${t}`;
+    renderTotals(); renderHealth(); render(true);
+  }
+
+  function seek(ms) { now = Math.min(t1, Math.max(t0, ms)); render(); }
+
+  function jump(dir) {
+    const list = byTurbine[sel] || [];
+    const target = dir > 0 ? list.find((e) => e.sMs > now + 60e3) : [...list].reverse().find((e) => e.sMs < now - 60e3);
+    if (target) { setPlaying(false); seek(target.sMs + 60e3); }
+  }
+
+  function setPlaying(p) {
+    playing = p;
+    $("play").innerHTML = p ? PAUSE_ICON + "Pause" : PLAY_ICON + "Play";
+    $("play").setAttribute("aria-pressed", String(p));
+    $("live").classList.toggle("on", p);
+    $("clockSub").textContent = p ? "UTC · playing" : "UTC · paused";
+    if (p) last = performance.now();
+  }
+
+  // animation: simulated clock and rotor
+  let last = performance.now(), angle = 0, rotorSpeed = 0, rotorTarget = 0.9;
+  function frame(ts) {
+    const dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    if (playing) {
+      now += dt * Number($("speed").value);
+      if (now >= t1) { now = t1; setPlaying(false); }
+      render();
+    }
+    if (!reduceMotion) {
+      rotorSpeed += (rotorTarget - rotorSpeed) * Math.min(1, dt * 1.5);
+      if (rotorSpeed > 0.001) {
+        angle = (angle + rotorSpeed * 360 * dt * 0.3) % 360;
+        $("rotor").setAttribute("transform", `rotate(${angle.toFixed(2)})`);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function wire() {
+    $("play").addEventListener("click", () => setPlaying(!playing));
+    $("prev").addEventListener("click", () => jump(-1));
+    $("next").addEventListener("click", () => jump(1));
+    $("turbine").addEventListener("change", (e) => select(e.target.value));
+    $("farm").addEventListener("click", (e) => { const b = e.target.closest(".unit"); if (b) select(b.dataset.t); });
+    $("scrub").addEventListener("input", (e) => { setPlaying(false); seek(t0 + (Number(e.target.value) / 1000) * (t1 - t0)); });
+    $("strip").addEventListener("click", (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      setPlaying(false); seek(t0 + ((e.clientX - r.left) / r.width) * (t1 - t0));
+    });
+    $("strip").addEventListener("mousemove", stripHover);
+    $("strip").addEventListener("mouseleave", () => $("tip").classList.remove("show"));
+    $("strip").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); jump(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); jump(-1); }
+    });
+    $("logPart").innerHTML += Object.entries(PARTS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
+    $("logPart").addEventListener("change", () => render(true));
+    $("logKind").addEventListener("change", () => render(true));
+    $("exportCsv").addEventListener("click", exportCsv);
+    $("log").addEventListener("click", (e) => { const b = e.target.closest(".log-row"); if (b) { setPlaying(false); seek(Number(b.dataset.s) + 60e3); } });
+    document.querySelectorAll(".part, .callout").forEach((el) => el.addEventListener("click", () => {
+      const p = el.dataset.part || el.dataset.label;
+      const list = byTurbine[sel] || [];
+      const nxt = list.find((e) => e.p === p && e.sMs > now + 60e3) || list.find((e) => e.p === p);
+      if (nxt) { setPlaying(false); seek(nxt.sMs + 60e3); }
+    }));
+    document.querySelectorAll("nav.tabs a").forEach((a) => a.addEventListener("click", () => {
+      document.querySelectorAll("nav.tabs a").forEach((b) => b.classList.toggle("on", b === a));
+    }));
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && !["INPUT", "SELECT", "BUTTON", "CANVAS", "A"].includes(document.activeElement.tagName)) { e.preventDefault(); setPlaying(!playing); }
+    });
+    window.addEventListener("resize", () => drawStrip());
+    // keep an info popover inside the window, moving its arrow to stay under the button
+    const placeInfo = (i) => {
+      const pop = i.querySelector(".info-pop"); if (!pop) return;
+      pop.style.left = "-8px"; pop.style.setProperty("--arrow", "13px");
+      const r = pop.getBoundingClientRect(), over = r.right - (document.documentElement.clientWidth - 8);
+      if (over > 0) { pop.style.left = `${-8 - over}px`; pop.style.setProperty("--arrow", `${13 + over}px`); }
+    };
+    for (const ev of ["mouseover", "focusin"]) document.addEventListener(ev, (e) => { const i = e.target.closest && e.target.closest(".info"); if (i) placeInfo(i); });
+    const closeInfo = (except) => document.querySelectorAll(".info.open").forEach((i) => { if (i !== except) { i.classList.remove("open"); i.querySelector(".info-btn").setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest(".info-btn");
+      if (b) { const i = b.parentElement, open = !i.classList.contains("open"); closeInfo(i); i.classList.toggle("open", open); placeInfo(i); b.setAttribute("aria-expanded", String(open)); return; }
+      if (!e.target.closest(".info-pop")) closeInfo();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeInfo(); if (document.activeElement.classList.contains("info-btn")) document.activeElement.blur(); } });
+  }
+
+  // bridge for analytics.js (analysis services panels)
+  window.WS = {
+    sel: () => sel, now: () => now, playing: () => playing, t0: () => t0, t1: () => t1,
+    seek: (ms) => seek(ms), setPlaying: (p) => setPlaying(p), select: (t) => select(t),
+    esc, fmtInt, fmtDate, fmtDay, fmtHours, fmtEnergy, PARTS,
+    onRender: (fn) => HOOKS.push(fn), addLane: (name, draw) => LANES.push({ name, draw }),
+    whenReady: (fn) => (isReady ? fn() : READY.push(fn)), redrawStrip: () => drawStrip(),
+  };
+
+  // faults.js (loaded above) works from file:// with no server; the JSON files are the fallback
+  const load = window.WINDSENSE_DATA
+    ? Promise.resolve([window.WINDSENSE_DATA.faults, window.WINDSENSE_DATA.links || {}])
+    : Promise.all([fetch("faults.json").then((r) => r.json()), fetch("warning_links.json").then((r) => r.json()).catch(() => ({}))]);
+  load
+    .then(([data, links]) => {
+      warn = links;
+      events = data.map((e) => ({ ...e, sMs: Date.parse(e.s), eMs: Math.max(Date.parse(e.e), Date.parse(e.s) + 60e3) }));
+      for (const ev of events) (byTurbine[ev.t] ||= []).push(ev);
+      turbines = Object.keys(byTurbine).sort();
+      for (const t of turbines) byTurbine[t].sort((a, b) => a.sMs - b.sMs);
+      t0 = Date.UTC(2019, 0, 1); t1 = Date.UTC(2021, 5, 30, 23, 50);
+      const saved = recall("windsense-turbine") || recall("replay-turbine");
+      if (saved && byTurbine[saved]) sel = saved;
+      // open on a real event: Turbine 14's 18-hour pitch converter failure, 4 Apr 2021
+      now = Date.UTC(2021, 3, 4, 16, 0);
+      buildTwin(); buildStatic(); wire(); setPlaying(false); select(sel);
+      isReady = true; READY.splice(0).forEach((fn) => fn());
+      requestAnimationFrame(frame);
+    })
+    .catch((err) => { console.error(err); $("status").innerHTML = `<p class="empty">The fault records could not be loaded. Check that faults.js is next to index.html, then reload.</p>`; });
+})();
+</script>
+<script src="analytics.js"></script>
+</body>
+</html>

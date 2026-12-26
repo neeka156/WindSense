@@ -1,0 +1,89 @@
+turbine,group,message,status,start,residual_data_share,detected,lead_h,random_window_rate
+01,anemometer,Icing (anemometer),Stop,2021-01-16 03:00:51,0.7291666666666666,False,,0.06
+01,anemometer,Icing (anemometer),Stop,2021-01-20 23:08:56,0.75,False,,0.08
+01,pitch_measurement,Pitch measuring system 1><2,Warning,2020-06-11 15:24:14,0.0,False,,0.16
+01,pitch_measurement,Pitch measuring system 1><2,Warning,2020-06-12 06:45:12,0.8541666666666666,True,2.5866666666666664,0.14
+01,pitch_measurement,Pitch measuring system 1><2,Warning,2020-08-18 09:20:12,0.75,False,,0.2
+01,pitch_measurement,Pitch measuring system 1><2,Warning,2020-08-19 08:20:10,0.0,False,,0.14
+01,pitch_measurement,Pitch measuring system 1><2,Warning,2020-08-20 12:21:14,0.8541666666666666,True,5.853888888888889,0.12
+01,pitch_measurement,Pitch measuring system 1><2,Warning,2020-08-21 12:33:53,0.875,True,5.898055555555556,0.18
+01,pitch_measurement,Pitch measuring system 1><2,Warning,2020-08-22 12:45:38,0.9166666666666666,True,5.927222222222222,0.1
+01,pitch_measurement,Limit switch error 95° axis 1,Warning,2021-03-27 17:54:23,0.625,False,,0.12
+02,anemometer,4-20mA anemometer 1,Warning,2021-05-20 07:58:00,0.2916666666666667,False,,0.02
+02,pitch_measurement,Limit switch error 95° axis 2,Warning,2020-02-22 21:22:17,0.3125,False,,0.0
+02,pitch_measurement,Limit switch error 95° axis 3,Warning,2020-04-28 12:19:53,0.125,False,,0.04
+02,pitch_measurement,Pitch measuring system 1><2,Warning,2020-08-10 14:11:51,0.0,False,,0.02
+02,pitch_measurement,Pitch measuring system 1><2,Warning,2020-08-11 13:11:50,0.0625,False,,0.02
+02,pitch_measurement,Limit switch error 95° axis 3,Warning,2020-09-10 09:22:47,0.3333333333333333,False,,0.06
+02,pitch_measurement,Pitch current asymmetry,Stop,2020-09-19 12:22:59,0.3333333333333333,False,,0.02
+02,speed_sensor,Implausible gear speed,Stop,2020-02-22 06:49:53,0.8333333333333334,False,,0.0
+02,speed_sensor,Implausible gear speed,Stop,2021-06-26 19:25:30,0.625,False,,0.0
+02,speed_sensor,Implausible gear speed,Stop,2021-06-27 08:37:23,0.0,False,,0.0
+04,anemometer,Icing (anemometer),Stop,2021-01-16 03:20:10,0.7291666666666666,False,,0.02
+04,anemometer,Icing (anemometer),Stop,2021-01-20 23:28:22,0.75,False,,0.08
+04,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-10 14:07:24,0.0,False,,0.18
+05,anemometer,Icing (anemometer),Stop,2021-01-16 03:10:53,0.7291666666666666,False,,0.08
+05,anemometer,Icing (anemometer),Stop,2021-01-21 02:12:04,0.75,True,0.8677777777777778,0.0
+06,anemometer,Icing (anemometer),Stop,2021-01-16 02:56:49,0.75,False,,0.06
+06,anemometer,Icing (anemometer),Stop,2021-01-21 00:54:07,0.7291666666666666,False,,0.02
+06,speed_sensor,Implausible gear speed,Stop,2020-06-02 11:07:40,0.08333333333333333,False,,0.04
+06,speed_sensor,Implausible gear speed,Stop,2020-08-11 12:55:33,0.10416666666666667,False,,0.02
+06,speed_sensor,Implausible gear speed,Stop,2021-06-28 09:17:10,0.125,False,,0.0
+07,anemometer,Icing (anemometer),Stop,2021-01-16 03:05:48,0.75,False,,0.04
+07,anemometer,Icing (anemometer),Stop,2021-01-21 03:26:33,0.75,True,0.7758333333333334,0.04
+07,anemometer,4-20mA anemometer 1,Warning,2021-05-05 11:20:57,0.020833333333333332,False,,0.08
+07,pitch_measurement,Pitch measuring system 1><2,Warning,2021-05-05 08:11:14,0.0,False,,0.1
+07,pitch_measurement,Limit switch error 95° axis 2,Warning,2021-05-07 09:25:21,0.6458333333333334,True,3.7558333333333334,0.12
+08,anemometer,Icing (anemometer),Stop,2021-01-16 03:05:32,0.75,False,,0.06
+08,anemometer,Icing (anemometer),Stop,2021-01-20 23:26:47,0.75,False,,0.06
+08,anemometer,4-20mA anemometer 1,Warning,2021-05-20 10:39:13,0.6666666666666666,False,,0.06
+08,pitch_measurement,Pitch current asymmetry,Stop,2021-06-11 04:15:13,0.8333333333333334,False,,0.12
+09,anemometer,Icing (anemometer),Stop,2021-01-16 03:04:37,0.75,False,,0.14
+09,anemometer,4-20mA anemometer 2,Warning,2021-04-27 04:46:28,0.6041666666666666,False,,0.04
+09,anemometer,4-20mA anemometer 2,Warning,2021-04-29 10:29:59,1.0,False,,0.06
+09,anemometer,4-20mA anemometer 2,Warning,2021-04-29 23:23:40,0.9375,False,,0.02
+09,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-09 19:52:45,0.0,False,,0.02
+09,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-10 18:52:55,0.0,False,,0.08
+09,pitch_measurement,Limit switch error 95° axis 1,Warning,2021-04-28 12:20:38,1.0,True,5.8438888888888885,0.02
+09,pitch_measurement,Limit switch error 95° axis 3,Warning,2021-04-29 11:57:56,1.0,False,,0.02
+09,pitch_measurement,Limit switch error 95° axis 2,Warning,2021-04-30 12:58:17,1.0,False,,0.08
+10,anemometer,Icing (anemometer),Stop,2021-01-16 03:06:41,0.75,False,,0.0
+10,anemometer,Icing (anemometer),Stop,2021-01-20 23:38:51,0.7083333333333334,False,,0.04
+10,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-10 14:26:07,0.0,False,,0.04
+11,anemometer,4-20mA anemometer 1,Warning,2020-08-28 12:35:43,0.0,False,,0.04
+11,anemometer,Icing (anemometer),Stop,2021-01-16 02:53:28,0.75,False,,0.02
+11,anemometer,Icing (anemometer),Stop,2021-01-20 23:24:28,0.625,False,,0.02
+11,pitch_measurement,Limit switch error 95° axis 2,Warning,2021-01-25 11:44:42,0.3958333333333333,False,,0.04
+12,anemometer,Icing (anemometer),Stop,2021-01-21 04:48:47,0.75,True,1.8130555555555556,0.02
+12,anemometer,4-20mA anemometer 1,Warning,2021-04-28 11:25:40,0.4166666666666667,False,,0.04
+12,pitch_measurement,Pitch measuring system 1><2,Warning,2021-02-24 11:11:51,0.8333333333333334,False,,0.08
+13,anemometer,Icing (anemometer),Stop,2021-01-16 02:58:11,0.75,False,,0.02
+13,anemometer,4-20mA anemometer 2,Warning,2021-01-19 12:59:57,0.3125,False,,0.02
+13,anemometer,4-20mA anemometer 2,Warning,2021-01-20 21:37:20,0.20833333333333334,False,,0.06
+13,anemometer,4-20mA anemometer 2,Warning,2021-01-22 11:57:35,1.0,False,,0.1
+13,anemometer,4-20mA anemometer 2,Warning,2021-01-23 19:24:23,0.0,False,,0.0
+13,anemometer,4-20mA anemometer 1,Warning,2021-01-25 10:06:01,0.16666666666666666,False,,0.04
+13,pitch_measurement,Pitch current asymmetry,Stop,2020-03-30 13:25:24,0.75,False,,0.12
+13,pitch_measurement,Pitch measuring system 1><2,Warning,2020-04-02 11:45:29,0.08333333333333333,False,,0.12
+13,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-10 14:37:50,0.0,False,,0.14
+13,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-11 13:37:57,0.0,False,,0.16
+14,anemometer,4-20mA anemometer 1,Warning,2020-12-21 12:32:15,0.0,False,,0.04
+14,anemometer,Icing (anemometer),Stop,2021-01-16 02:54:04,0.75,False,,0.04
+14,anemometer,Icing (anemometer),Stop,2021-01-21 01:12:09,0.75,False,,0.04
+14,pitch_measurement,Limit switch error 95° axis 1,Warning,2020-12-21 12:06:21,0.0,False,,0.14
+14,pitch_measurement,Limit switch error 95° axis 3,Warning,2021-04-04 14:06:03,0.75,False,,0.08
+15,anemometer,4-20mA anemometer 1,Warning,2020-06-19 12:18:28,0.20833333333333334,False,,0.04
+15,anemometer,Icing (anemometer),Stop,2021-01-16 02:51:12,0.7291666666666666,False,,0.0
+15,anemometer,Icing (anemometer),Stop,2021-01-20 23:51:01,0.6875,False,,0.0
+15,pitch_measurement,Limit switch error 95° axis 3,Warning,2020-05-28 09:23:41,0.5416666666666666,False,,0.18
+15,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-10 14:44:42,0.0,False,,0.22
+15,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-11 13:43:15,0.0,False,,0.22
+15,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-12 13:13:29,0.875,True,5.891388888888889,0.2
+15,pitch_measurement,Set point><actual value axis 2,Stop,2020-10-25 16:43:51,0.9375,True,2.7308333333333334,0.14
+15,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-26 16:31:18,0.9791666666666666,True,5.855,0.28
+15,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-27 15:41:49,0.9791666666666666,True,5.863611111111111,0.22
+15,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-28 14:57:32,0.9583333333333334,True,5.958888888888889,0.18
+15,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-29 14:22:37,1.0,True,5.876944444444445,0.26
+15,pitch_measurement,Pitch measuring system 1><2,Warning,2020-10-30 13:32:06,0.9583333333333334,True,5.868333333333333,0.2
+15,pitch_measurement,Limit switch error 95° axis 2,Warning,2021-06-07 09:47:29,0.14583333333333334,False,,0.26
+15,pitch_measurement,Limit switch error 95° axis 2,Warning,2021-06-09 12:53:43,0.9166666666666666,False,,0.2
